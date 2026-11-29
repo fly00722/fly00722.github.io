@@ -1,0 +1,53 @@
+name: decode-article-pngs
+on:
+  push:
+    branches: [publish-what-is-a-space-agent]
+    paths:
+      - "articles/what-is-a-space-agent/*.png.b64"
+      - ".github/workflows/decode-article-pngs.yml"
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: publish-what-is-a-space-agent
+      - name: Decode and verify PNGs
+        run: |
+          set -euo pipefail
+          cd articles/what-is-a-space-agent
+          python3 - <<'PY'
+          import base64, hashlib, sys
+          from pathlib import Path
+          expected = {
+              "fig1_layered_architecture.png": ("379223e41ec0be1a7d08364870f85ffbc10af81e5147f69e837dc58f5b1a4cbe", 421961),
+              "fig2_multi_sat_loop.png": ("33d15792da8e4dfab0ace1edee850774c1d9b142c353c14619c9e41a6896cfac", 287003),
+              "fig3_space_ground_tradeoff.png": ("e2909fb0dcc74ea3471149109ff2d82e3e2d9f06250c9ef5321a747c6b89ad95", 349011),
+          }
+          magic = b"\x89PNG\r\n\x1a\n"
+          for name, (sha, size) in expected.items():
+              raw = base64.b64decode(Path(name + ".b64").read_text())
+              if not raw.startswith(magic):
+                  sys.exit(f"{name}: not a PNG")
+              if len(raw) != size:
+                  sys.exit(f"{name}: size {len(raw)} != {size}")
+              actual = hashlib.sha256(raw).hexdigest()
+              if actual != sha:
+                  sys.exit(f"{name}: sha256 {actual} != {sha}")
+              Path(name).write_bytes(raw)
+              Path(name + ".b64").unlink()
+              print(f"ok {name} {size} {sha}")
+          PY
+      - name: Commit PNGs and remove transport files
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f .github/workflows/decode-article-pngs.yml
+          git add -A articles/what-is-a-space-agent/
+          git add -u .github/workflows/decode-article-pngs.yml
+          git status
+          git commit -m "Add verified architecture PNGs and remove base64 transport files"
+          git push
