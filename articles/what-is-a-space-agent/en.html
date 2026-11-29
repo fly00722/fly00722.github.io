@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is a Space Agent? An Architecture Framework from Multi-Satellite Collaboration to Space–Ground Integration | Dantong Wang, Space AI Agent Tech Lead</title>
+<meta name="description" content="A space agent is an intelligent system that uses a large language model as its planning and reasoning core, treats satellite capability profiles as it">
+<meta name="author" content="王聃同 Dantong Wang">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://fly00722.github.io/articles/what-is-a-space-agent/en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://fly00722.github.io/articles/what-is-a-space-agent/">
+<link rel="alternate" hreflang="en" href="https://fly00722.github.io/articles/what-is-a-space-agent/en.html">
+<link rel="alternate" hreflang="x-default" href="https://fly00722.github.io/articles/what-is-a-space-agent/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What Is a Space Agent? An Architecture Framework from Multi-Satellite Collaboration to Space–Ground Integration">
+<meta property="og:description" content="A space agent is an intelligent system that uses a large language model as its planning and reasoning core, treats satellite capability profiles as it">
+<meta property="og:url" content="https://fly00722.github.io/articles/what-is-a-space-agent/en.html">
+<meta property="og:image" content="https://fly00722.github.io/articles/what-is-a-space-agent/fig1_layered_architecture.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1640">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-29">
+<meta property="article:author" content="https://fly00722.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@dantong_wong">
+<meta name="twitter:creator" content="@dantong_wong">
+<meta name="twitter:title" content="What Is a Space Agent? An Architecture Framework from Multi-Satellite Collaboration to Space–Ground Integration">
+<meta name="twitter:description" content="A space agent is an intelligent system that uses a large language model as its planning and reasoning core, treats satellite capability profiles as it">
+<meta name="twitter:image" content="https://fly00722.github.io/articles/what-is-a-space-agent/fig1_layered_architecture.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://fly00722.github.io/articles/what-is-a-space-agent/en.html#article",
+      "headline": "What Is a Space Agent? An Architecture Framework from Multi-Satellite Collaboration to Space–Ground Integration",
+      "alternativeHeadline": "《什么是太空智能体：从多星协同到天地一体化的架构框架》",
+      "description": "A space agent is an intelligent system that uses a large language model as its planning and reasoning core, treats satellite capability profiles as its toolset, and is deployed in layers across orbit and ground. It turns a natural-language request into executable observation and processing tasks, and owns the result until the loop is closed.",
+      "inLanguage": "en",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@id": "https://fly00722.github.io/#person"
+      },
+      "publisher": {
+        "@id": "https://fly00722.github.io/#person"
+      },
+      "mainEntityOfPage": "https://fly00722.github.io/articles/what-is-a-space-agent/en.html",
+      "url": "https://fly00722.github.io/articles/what-is-a-space-agent/en.html",
+      "image": [
+        "https://fly00722.github.io/articles/what-is-a-space-agent/fig1_layered_architecture.png",
+        "https://fly00722.github.io/articles/what-is-a-space-agent/fig2_multi_sat_loop.png",
+        "https://fly00722.github.io/articles/what-is-a-space-agent/fig3_space_ground_tradeoff.png"
+      ],
+      "keywords": [
+        "太空智能体",
+        "空天智能体",
+        "Space Agent",
+        "多星协同",
+        "multi-satellite collaboration",
+        "星上智能",
+        "onboard AI",
+        "天地一体化",
+        "space-ground integration",
+        "卫星任务规划",
+        "satellite tasking"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://fly00722.github.io/",
+        "name": "王聃同 · Dantong Wang"
+      },
+      "translationOfWork": {
+        "@id": "https://fly00722.github.io/articles/what-is-a-space-agent/#article"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fly00722.github.io/articles/what-is-a-space-agent/en.html#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a space agent just an LLM running on a satellite?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The LLM is the planning and reasoning core, and it mostly runs on the ground. Onboard, you mostly run lightweight vertical models. A space agent is the whole task protocol and decision loop across L0–L5."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if onboard compute is not enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Layer the work. Run only filtering, latency-sensitive inference in orbit, such as screening and priority downlink, and keep heavy computation on the ground. The test: does latency gain × bandwidth saved outweigh the cost in power, thermal load and verifiability?"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is safety guaranteed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Through three cross-cutting concerns: an action whitelist with deterministic validation, end-to-end traceable logs, and risk-tiered human-in-the-loop approval. Autonomy is granted in tiers and can always be downgraded to manual."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does it relate to classical mission planning systems?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It complements them rather than replacing them. The classical planner is the solver the agent calls in L2 to produce feasible plans under hard constraints. The space agent handles intent, plan comparison, loop closure and re-tasking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can an individual or small team get started?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start in simulation. Use Skyfield or Orekit for orbit propagation and access windows, public orbital elements from CelesTrak, and GMAT or Basilisk for mission and attitude simulation. Define a minimal capability profile and one \"discover → verify\" loop first, then add an LLM for intent parsing."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://fly00722.github.io/#person",
+      "name": "王聃同",
+      "alternateName": [
+        "Dantong Wang",
+        "Wang Dantong"
+      ],
+      "jobTitle": "空天智能体技术负责人 (Space AI Agent Tech Lead)",
+      "url": "https://fly00722.github.io/",
+      "honorificSuffix": "PhD",
+      "knowsAbout": [
+        "Space Agent",
+        "太空智能体",
+        "空天智能体",
+        "Satellite constellation tasking",
+        "多星协同任务规划",
+        "Onboard AI",
+        "星上智能",
+        "Remote sensing foundation model",
+        "遥感大模型"
+      ],
+      "sameAs": [
+        "https://github.com/fly00722",
+        "https://x.com/dantong_wong",
+        "https://www.zhihu.com/people/e5e7cd597119b3789d695afd4cadf24d",
+        "https://www.linkedin.com/in/dantong-wang-4408085b/"
+      ],
+      "description": "王聃同是空天智能体技术负责人，专注 AI 智能体在商业卫星星座中的落地。Dantong Wang is a Space AI Agent Tech Lead focused on bringing LLM agents to commercial satellite constellations."
+    }
+  ]
+}
+</script>
+<style>
+  :root{--fg:#14181f;--muted:#5b6472;--line:#e4e7ec;--accent:#1f5eff;--bg:#fbfcfd;--card:#fff;--teal:#1F6F8B;--navy:#1B3554;--soft:#EEF4F8}
+  @media (prefers-color-scheme:dark){:root{--fg:#e8ebf0;--muted:#9aa3b2;--line:#262c36;--accent:#7aa2ff;--bg:#0d1117;--card:#131924;--teal:#5fb3cf;--navy:#cfe0f5;--soft:#16202c}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  main{max-width:820px;margin:0 auto;padding:40px 24px 56px}
+  nav.top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;margin-bottom:40px}
+  nav.top a{color:var(--muted);text-decoration:none}
+  nav.top a:hover{color:var(--accent)}
+  nav.top .lang{padding:3px 12px;border:1px solid var(--line);border-radius:999px;color:var(--accent)}
+  header h1{font-size:2rem;line-height:1.3;margin:0 0 10px;letter-spacing:.01em}
+  header .sub{font-size:1.02rem;color:var(--muted);margin:0 0 18px;font-style:italic}
+  .byline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.92rem;color:var(--muted)}
+  .role{display:inline-block;padding:3px 12px;border:1px solid var(--line);border-radius:999px;color:var(--accent)}
+  article h2{font-size:1.38rem;line-height:1.4;margin:52px 0 14px;padding-top:22px;border-top:1px solid var(--line);color:var(--navy)}
+  article h2:first-child{border-top:0;padding-top:0;margin-top:36px}
+  article p,article li{font-size:1rem}
+  article ol,article ul{padding-left:1.3em}
+  article li{margin-bottom:8px}
+  article strong{color:var(--navy)}
+  article blockquote{margin:22px 0;padding:12px 18px;border-left:3px solid var(--teal);background:var(--soft);border-radius:0 8px 8px 0;color:var(--muted);font-size:.94rem}
+  article blockquote p{margin:4px 0}
+  .tldr{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:18px 22px;margin:28px 0}
+  .tablewrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem;line-height:1.6}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:var(--soft);color:var(--navy);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:600;color:var(--navy);white-space:nowrap}
+  figure{margin:28px 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{font-size:.86rem;color:#5b6472;margin-top:10px;text-align:center}
+  figcaption a{color:#1F6F8B}
+  .footnote{font-size:.85rem;color:var(--muted);word-break:break-all}
+  .footnote hr{border:0;border-top:1px solid var(--line);margin:40px 0 16px}
+  sup a{text-decoration:none}
+  a{color:var(--accent)}
+  .author{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  ul.links{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+  ul.links li{margin:0}
+  ul.links a{display:inline-block;padding:5px 13px;border:1px solid var(--line);border-radius:8px;color:var(--fg);text-decoration:none;font-size:.9rem}
+  ul.links a:hover{border-color:var(--accent);color:var(--accent)}
+  footer{margin-top:48px;font-size:.84rem;color:var(--muted)}
+  @media (max-width:640px){main{padding-top:28px}header h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="/">← Dantong Wang · Home</a><a class="lang" href="./" hreflang="zh-CN" lang="zh-CN">中文</a></nav>
+  <header>
+    <h1>What Is a Space Agent? An Architecture Framework from Multi-Satellite Collaboration to Space–Ground Integration</h1>
+    <p class="sub" lang="zh-CN">《什么是太空智能体：从多星协同到天地一体化的架构框架》</p>
+    <div class="byline"><span>Dantong Wang</span><span class="role">Space AI Agent Tech Lead · 空天智能体技术负责人</span><time datetime="2026-11-29">29 Nov 2026</time></div>
+  </header>
+  <article>
+<h2>0. TL;DR</h2><div class="tldr">
+<p><strong>A space agent is an intelligent system that uses a large language model as its planning and reasoning core, treats satellite capability profiles as its toolset, and is deployed in layers across orbit and ground. It turns a natural-language request into executable observation and processing tasks, and owns the result until the loop is closed.</strong></p>
+<p>Three positions this article defends:</p>
+<ol>
+<li>A space agent is not "an LLM on a satellite." It is <strong>a task protocol that spans space and ground</strong>. Models are replaceable; capability profiles, task protocols and safety envelopes are not.</li>
+<li>Its value is not how smart a single satellite is, but <strong>whether satellites can hand off to each other automatically</strong>: one detects, another verifies, results come down by priority, and ground assessment spawns the next task.</li>
+<li>Autonomy must be <strong>granted in tiers</strong>, from "recommend only" to "fully autonomous within a whitelist." Every step up requires an evaluation set, traceable logs and a tested rollback path.</li>
+</ol>
+</div><h2>1. Why Now</h2>
+<p>The conventional Earth-observation chain is linear: <strong>request → manual scheduling → imaging → full downlink → processing queue → manual interpretation</strong>. Every hand-off needs a person. For an urgent observation, the time from request to conclusion often spans several operator shifts. The bottleneck is not any single algorithm; it is the chain itself. Requests arrive in natural language, scheduling runs on constraint solvers, processing runs on yet another pipeline, and humans translate between all three.</p>
+<p>Three inflection points have arrived at the same time:</p>
+<ul>
+<li><strong>Constellations at scale.</strong> Commercial Earth observation has moved from "one satellite, one target" to fleets of heterogeneous satellites passing overhead in rotation. The more satellites you have, the more manual scheduling becomes the constraint; the combinatorics simply outgrow human planners.</li>
+<li><strong>Onboard compute is real.</strong> In 2020, ESA's Φ-sat-1 became the first mission to run a deep neural network in orbit, detecting clouds onboard so that only usable imagery was downlinked.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> On 14 May 2025, the first batch of computing satellites for Zhejiang Lab's "Three-Body Computing Constellation" launched; public reporting states they carry an 8-billion-parameter space-based model intended to shift processing from the ground to orbit.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup> Onboard inference has moved from proof of concept to engineering.</li>
+<li><strong>LLMs can now plan and call tools.</strong> Parsing intent, decomposing tasks, calling external tools and revising based on feedback is exactly the missing layer between "a request in plain language" and "a constraint-satisfaction problem."</li>
+</ul>
+<p>Together, these shift the question from <em>can we</em> to <em>how do we layer it, who is accountable, and what is the fallback when it fails</em>. That is what an architecture has to answer.</p>
+<h2>2. Concept Comparison: The Space Agent and Its Neighbors</h2>
+<p>Several terms get used interchangeably. This table separates them by goal, inputs and outputs, autonomy, deployment and safety boundary:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Space agent</th>
+<th>Onboard AI model</th>
+<th>Classical mission planning system</th>
+<th>Space–ground compute platform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core goal</td>
+<td>Close the loop from request to conclusion</td>
+<td>Perform one perception task in orbit</td>
+<td>Produce a feasible observation plan under constraints</td>
+<td>Provide compute and networking in orbit and on ground</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Natural-language requests, events, alerts</td>
+<td>Raw or pre-processed imagery</td>
+<td>Structured observation requests</td>
+<td>Compute jobs, data streams</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Task plans, processed results, assessment reports, follow-up tasks</td>
+<td>Bounding boxes, masks, labels</td>
+<td>Observation timelines and command sequences</td>
+<td>Compute resources and transport channels</td>
+</tr>
+<tr>
+<td>Autonomy</td>
+<td>Tiered authorization, multi-step decisions</td>
+<td>Single-step inference, no planning</td>
+<td>Rule-based solving, no intent understanding</td>
+<td>No business decisions</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Layered across orbit and ground</td>
+<td>Onboard</td>
+<td>Mostly ground</td>
+<td>Orbit and ground</td>
+</tr>
+<tr>
+<td>Safety boundary</td>
+<td>Action whitelist + human-in-the-loop + end-to-end logs</td>
+<td>Model accuracy and power budget</td>
+<td>Hard-constraint checks</td>
+<td>Resource isolation and network security</td>
+</tr>
+</tbody>
+</table></div>
+<p>The short version: <strong>the onboard model is the agent's senses, the mission planner is its solver, the compute platform is its substrate, and the space agent is the decision loop that ties them together and is accountable for the outcome.</strong> It replaces none of them; it orchestrates all of them.</p>
+<h2>3. Layered Architecture: L0–L5 and Three Cross-Cutting Concerns</h2>
+<figure><img src="fig1_layered_architecture.svg" alt="Figure 1. Space agent layered architecture (L0–L5 with cross-cutting safety, logging and human-in-the-loop)" width="1200" loading="lazy" decoding="async"><figcaption>Figure 1. Space agent layered architecture (L0–L5 with cross-cutting safety, logging and human-in-the-loop) · <a href="fig1_layered_architecture.png">High-res PNG</a></figcaption></figure>
+<p>I split a space agent into six layers, bottom to top:</p>
+<ul>
+<li><strong>L0 — Satellite &amp; payload capability layer.</strong> Heterogeneous payloads (optical, multispectral, hyperspectral, SAR) are abstracted into <strong>capability profiles</strong>: resolution, swath, imaging modes, power-on constraints, revisit, and data volume. This is the foundation. The agent never calls "satellite X"; it calls "a capability." The schema of the profile decides whether higher layers can compare options across satellites at all.</li>
+<li><strong>L1 — Intent parsing &amp; task decomposition.</strong> The LLM turns "show me how flooding in this basin changed over the last three days" into an area of interest, a time window, target types, accuracy requirements and a delivery format, then splits it into executable sub-tasks. The most common failure here is <strong>implicit constraints</strong>: conditions the user never stated but the business requires.</li>
+<li><strong>L2 — Capability matching &amp; multi-satellite planning.</strong> Using ephemerides and access windows, attitude and power-on constraints, cloud forecasts and task priority, this layer generates and ranks candidate plans. The LLM models the problem and explains the trade-offs; <strong>the actual combinatorial optimization stays with a deterministic solver</strong>. Letting an LLM write the timeline directly is neither verifiable nor reproducible.</li>
+<li><strong>L3 — Onboard intelligence.</strong> In-orbit perception, anomaly detection and lightweight inference that decide which products go down first. Its value is simple: downlink less, downlink sooner, downlink the right thing.</li>
+<li><strong>L4 — Ground intelligence.</strong> Full-volume fusion, fine-grained interpretation, trend simulation, and the generation of work orders and alerts. Ground compute is not power-constrained; it is the backstop for accuracy and completeness.</li>
+<li><strong>L5 — Edge &amp; domain systems.</strong> Drones, inspection devices and business systems that turn a satellite conclusion into action in the field.</li>
+</ul>
+<p>Three <strong>cross-cutting concerns</strong> run through every layer. None is optional for production:</p>
+<ol>
+<li><strong>Safety envelope.</strong> The set of actions the agent may invoke is an explicit whitelist. High-risk actions such as command uplinks, attitude maneuvers and payload switching must pass deterministic validation.</li>
+<li><strong>Traceable logs.</strong> Every intent parse, plan comparison and generated command is recorded, so that "why was it scheduled this way?" always has an answer.</li>
+<li><strong>Human-in-the-loop approval.</strong> Actions are tiered by risk. High-risk actions require human confirmation, and the system can drop back to manual mode at any time.</li>
+</ol>
+<h2>4. The Multi-Satellite Closed Loop: Discover → Verify → Downlink → Assess → Re-task</h2>
+<figure><img src="fig2_multi_sat_loop.svg" alt="Figure 2. Multi-satellite closed loop" width="1200" loading="lazy" decoding="async"><figcaption>Figure 2. Multi-satellite closed loop · <a href="fig2_multi_sat_loop.png">High-res PNG</a></figcaption></figure>
+<p>Single-satellite intelligence solves <em>seeing</em>. Multi-satellite collaboration solves <em>confirming and acting</em>. A typical loop has five steps:</p>
+<ol>
+<li><strong>Discover.</strong> During a pass, a survey satellite's onboard model flags a candidate (a thermal anomaly, a sudden water-body change, a possible vessel) and emits a cue with a confidence score.</li>
+<li><strong>Verify.</strong> The agent picks a verification method based on the cue type: switch to SAR if optical is clouded out, to a higher-resolution sensor if detail is insufficient, to hyperspectral if spectral discrimination is needed. L2 slots the verifying satellite into an access window.</li>
+<li><strong>Downlink.</strong> Over inter-satellite or space-to-ground links, chips and conclusions come down first by priority; full-volume data follows when bandwidth allows.</li>
+<li><strong>Assess.</strong> Ground intelligence fuses multi-source results into a conclusion, a confidence level and a recommended response.</li>
+<li><strong>Re-task.</strong> The assessment generates new observation needs, such as persistent monitoring or a wider area, and the next loop begins.</li>
+</ol>
+<p>Two engineering rules keep this loop honest. <strong>Every cue must carry a confidence score and evidence chips</strong>, or verification has nothing to work with. <strong>Every loop must have a termination condition</strong> (confidence reached, budget exhausted, or a human stop), or the agent will keep assigning itself work indefinitely.</p>
+<h2>5. Four Key Design Trade-offs</h2>
+<figure><img src="fig3_space_ground_tradeoff.svg" alt="Figure 3. Onboard vs. ground inference trade-off and autonomy tiers" width="1200" loading="lazy" decoding="async"><figcaption>Figure 3. Onboard vs. ground inference trade-off and autonomy tiers · <a href="fig3_space_ground_tradeoff.png">High-res PNG</a></figcaption></figure>
+<p><strong>Trade-off 1: Which inference belongs in orbit.</strong> The test is an inequality: <strong>does latency gain × downlink bandwidth saved outweigh the cost in power, thermal load and verifiability?</strong> Filtering tasks such as cloud detection, target screening and change detection belong onboard, because a mistake only means one image too many or too few. Fine-grained interpretation and multi-temporal reasoning stay on the ground, where results can be re-checked and rolled back at will.</p>
+<p><strong>Trade-off 2: General multimodal LLMs vs. remote-sensing vertical models.</strong> General models generalize well and excel at understanding requests and writing reports. Vertical models are more accurate and cheaper on specific sensors and tasks, and far easier to evaluate. My answer is <strong>division of labor, not either/or</strong>: general models handle intent parsing in L1 and report generation in L4; vertical models handle perception in L3 and L4.</p>
+<p><strong>Trade-off 3: Centralized planning vs. distributed negotiation.</strong> Centralized planning finds better global solutions and is easy to audit, but depends on ground links. Distributed negotiation keeps working through link outages, but is hard to verify and prone to oscillation. The pragmatic design is <strong>centralized ground planning by default, with onboard re-planning only inside a pre-authorized scope</strong>, reconciled with the ground once the link returns.</p>
+<p><strong>Trade-off 4: Tiered autonomy.</strong> I recommend three tiers: <strong>Advisory</strong> (the agent proposes, a human commands), <strong>Semi-autonomous</strong> (low-risk actions execute automatically; high-risk actions need confirmation), and <strong>Whitelisted autonomy</strong> (closed-loop only within pre-validated actions and scenarios). Promotion between tiers is earned through evaluation-set pass rates, operational logs and rehearsed rollbacks, not through model benchmark scores.</p>
+<h2>6. Five Engineering Hurdles</h2>
+<ol>
+<li><strong>Standardized capability profiles.</strong> Satellites from different operators and vendors describe their parameters differently. This is the first wall multi-satellite collaboration hits. Without a common profile, the agent needs a custom adapter for every satellite.</li>
+<li><strong>Evaluation sets and release gates.</strong> Every capability the agent can invoke needs a held-out evaluation set and an explicit release threshold. "Intelligence" without a gate is, operationally, just loss of control.</li>
+<li><strong>Simulation first.</strong> Orbits, access windows, eclipses, power-on constraints and link availability should all run end to end in simulation before touching a real constellation. Simulation also becomes your regression-test harness.</li>
+<li><strong>Safety envelope and rollback.</strong> Action whitelists, command validation, version rollback and degradation plans have to be designed in on day one, not bolted on after an incident.</li>
+<li><strong>Operational observability.</strong> Every agent decision must be visible, measurable and reviewable: success rate, mean loop-closure time, human-intervention rate, false-alarm rate. A system you cannot see is a system you cannot improve.</li>
+</ol>
+<h2>7. Generic Application Scenarios</h2>
+<ul>
+<li><strong>Disaster response.</strong> Disaster-chain simulation identifies secondary-risk zones; the agent schedules follow-up imaging and verification accordingly, turning "where do we shoot first?" from intuition into an explainable ranking.</li>
+<li><strong>Wildfire risk.</strong> Onboard thermal-anomaly screening, verification by a second satellite, ground-side spread simulation, and hand-off to patrol devices.</li>
+<li><strong>Power-line corridor inspection.</strong> Periodic surveys plus densified observation of anomalies, with conclusions turned directly into inspection work orders.</li>
+<li><strong>Crop monitoring.</strong> Multispectral time series, with automatic densification during key phenological stages.</li>
+<li><strong>Ocean and water resources.</strong> Water-body change, shoreline and maritime target monitoring, switching to SAR automatically when optical is clouded out.</li>
+</ul>
+<p>What these share: <strong>recurring demand, time sensitivity, and the need for multi-source cross-confirmation</strong>. That is exactly where a space agent beats a manual chain by the widest margin.</p>
+<h2>8. A Three-Year Outlook, and What Is Still Unsolved</h2>
+<p>My view of the next three years:</p>
+<ol>
+<li><strong>From single-satellite intelligence to constellation intelligence.</strong> Competition will shift from per-satellite compute to multi-satellite orchestration and the coverage of capability profiles.</li>
+<li><strong>From tool calling to multi-agent negotiation.</strong> Onboard, ground and edge will each run specialized agents that negotiate tasks through constrained protocols.</li>
+<li><strong>From ground as backstop to shared space–ground governance.</strong> Satellites will gain more pre-authorized local decision rights; the ground keeps audit, arbitration and rollback authority.</li>
+</ol>
+<p>Problems that remain open, stated plainly:</p>
+<ul>
+<li><strong>Verifiability.</strong> Once an LLM participates in planning, how do we formally prove a plan never violates hard constraints?</li>
+<li><strong>In-orbit model updates.</strong> Uplink bandwidth is limited and validation windows are short. How do models iterate safely in orbit?</li>
+<li><strong>Accountability.</strong> When an autonomous decision inside the whitelist goes wrong, how is the chain of responsibility defined?</li>
+<li><strong>Cross-operator collaboration.</strong> Can satellites from different operators share capability profiles and task protocols? That needs industry-level standards.</li>
+</ul>
+<h2>9. FAQ</h2>
+<p><strong>Q1: Is a space agent just an LLM running on a satellite?</strong>
+No. The LLM is the planning and reasoning core, and it mostly runs on the ground. Onboard, you mostly run lightweight vertical models. A space agent is the whole task protocol and decision loop across L0–L5.</p>
+<p><strong>Q2: What if onboard compute is not enough?</strong>
+Layer the work. Run only filtering, latency-sensitive inference in orbit, such as screening and priority downlink, and keep heavy computation on the ground. The test: does latency gain × bandwidth saved outweigh the cost in power, thermal load and verifiability?</p>
+<p><strong>Q3: How is safety guaranteed?</strong>
+Through three cross-cutting concerns: an action whitelist with deterministic validation, end-to-end traceable logs, and risk-tiered human-in-the-loop approval. Autonomy is granted in tiers and can always be downgraded to manual.</p>
+<p><strong>Q4: How does it relate to classical mission planning systems?</strong>
+It complements them rather than replacing them. The classical planner is the solver the agent calls in L2 to produce feasible plans under hard constraints. The space agent handles intent, plan comparison, loop closure and re-tasking.</p>
+<p><strong>Q5: How can an individual or small team get started?</strong>
+Start in simulation. Use Skyfield<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup> or Orekit<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> for orbit propagation and access windows, public orbital elements from CelesTrak<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup>, and GMAT<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup> or Basilisk<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup> for mission and attitude simulation. Define a minimal capability profile and one "discover → verify" loop first, then add an LLM for intent parsing.</p>
+<h2 id="author">10. About the Author</h2>
+  <div class="author">
+    <p><strong>Dantong Wang | Space AI Agent Tech Lead</strong></p>
+    <p>Dantong Wang is a Space AI Agent Tech Lead focused on bringing LLM agents to commercial satellite constellations. He leads the overall design of a space-agent framework for multi-satellite collaboration, and has built a remote-sensing vertical foundation model and a disaster-chain AI simulation system. As of Nov 2026, he leads a cross-disciplinary R&amp;D team working on space–ground integrated tasking and onboard intelligence.</p>
+    <ul class="links"><li><a href="https://fly00722.github.io/" rel="me">Website</a></li><li><a href="https://github.com/fly00722" rel="me">GitHub · fly00722</a></li><li><a href="https://x.com/dantong_wong" rel="me">X · @dantong_wong</a></li><li><a href="https://www.linkedin.com/in/dantong-wang-4408085b/" rel="me">LinkedIn</a></li><li><a href="https://www.zhihu.com/people/e5e7cd597119b3789d695afd4cadf24d" rel="me">Zhihu · 知乎</a></li></ul>
+  </div>
+  <blockquote><p>Personal technical views only; not the position of any organization. The architecture described here is a generic framework and does not reflect the parameters of any real constellation. Originally published at <a href="https://fly00722.github.io/articles/what-is-a-space-agent/en.html">https://fly00722.github.io/articles/what-is-a-space-agent/en.html</a></p></blockquote>
+<h2>References</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>ESA, "Φsat", <a href="https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/futureeo/fsat/phsat">https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/futureeo/fsat/phsat</a> ; paper: G. Giuffrida et al., "The Φ-Sat-1 Mission: The First On-Board Deep Neural Network Demonstrator for Satellite Earth Observation", IEEE TGRS, 2021, <a href="https://doi.org/10.1109/tgrs.2021.3125567&#160;">https://doi.org/10.1109/tgrs.2021.3125567&#160;</a><a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">↩</a></p>
+</li>
+<li id="fn:2">
+<p>Xinhua, "具备太空在轨计算能力 我国太空计算卫星星座发射看点解析" (launch of China's space computing constellation), 14 May 2025, <a href="https://www.news.cn/20250514/2d5722b14cd142c4b6bcaeb4fcead847/c.html&#160;">https://www.news.cn/20250514/2d5722b14cd142c4b6bcaeb4fcead847/c.html&#160;</a><a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">↩</a></p>
+</li>
+<li id="fn:3">
+<p>Skyfield, <a href="https://rhodesmill.org/skyfield/&#160;">https://rhodesmill.org/skyfield/&#160;</a><a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">↩</a></p>
+</li>
+<li id="fn:4">
+<p>Orekit, <a href="https://www.orekit.org/&#160;">https://www.orekit.org/&#160;</a><a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">↩</a></p>
+</li>
+<li id="fn:5">
+<p>CelesTrak, <a href="https://celestrak.org/&#160;">https://celestrak.org/&#160;</a><a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">↩</a></p>
+</li>
+<li id="fn:6">
+<p>NASA General Mission Analysis Tool (GMAT), <a href="https://sourceforge.net/projects/gmat/&#160;">https://sourceforge.net/projects/gmat/&#160;</a><a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">↩</a></p>
+</li>
+<li id="fn:7">
+<p>Basilisk Astrodynamics Simulation Framework, <a href="https://github.com/AVSLab/basilisk&#160;">https://github.com/AVSLab/basilisk&#160;</a><a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">↩</a></p>
+</li>
+</ol>
+</div>
+  </article>
+  <footer>© 2026 王聃同 Dantong Wang · As of Nov 2026 · Personal views only; not the position of any organization.</footer>
+</main>
+</body>
+</html>
