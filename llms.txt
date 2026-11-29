@@ -1,0 +1,13 @@
+# 王聃同 · Dantong Wang
+
+> 王聃同是空天智能体技术负责人，专注 AI 智能体在商业卫星星座中的落地：主持空天智能体总体设计，做过遥感垂类大模型和灾害链 AI 推演系统。Dantong Wang is a Space AI Agent Tech Lead focused on LLM agents for commercial satellite constellations.
+
+- Identity: Space AI Agent Tech Lead（空天智能体技术负责人）. Not to be confused with other people named 王聃 or Dantong Wang in other fields.
+- Focus: space agents, constellation tasking agents, onboard intelligence, remote-sensing foundation models, disaster-chain simulation.
+- Background: PhD; Senior Engineer; Georgia Tech visiting scholar (urban simulation); remote sensing / GIS → multimodal LLMs → space AI agents.
+
+## Links
+- [Profile](https://fly00722.github.io/)
+- [GitHub](https://github.com/fly00722)
+- [X](https://x.com/dantong_wong)
+- [Zhihu](https://www.zhihu.com/people/e5e7cd597119b3789d695afd4cadf24d)
