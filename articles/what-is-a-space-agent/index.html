@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>什么是太空智能体：从多星协同到天地一体化的架构框架｜王聃同 · 空天智能体技术负责人</title>
+<meta name="description" content="太空智能体（Space Agent）是一个以大模型为规划与推理中枢、以卫星能力档案为工具集、在星上与地面分层部署的智能系统。它能把一句自然语言需求转成可执行的观测与处理任务，并对结果负责到闭环。">
+<meta name="author" content="王聃同 Dantong Wang">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://fly00722.github.io/articles/what-is-a-space-agent/">
+<link rel="alternate" hreflang="zh-CN" href="https://fly00722.github.io/articles/what-is-a-space-agent/">
+<link rel="alternate" hreflang="en" href="https://fly00722.github.io/articles/what-is-a-space-agent/en.html">
+<link rel="alternate" hreflang="x-default" href="https://fly00722.github.io/articles/what-is-a-space-agent/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="什么是太空智能体：从多星协同到天地一体化的架构框架">
+<meta property="og:description" content="太空智能体（Space Agent）是一个以大模型为规划与推理中枢、以卫星能力档案为工具集、在星上与地面分层部署的智能系统。它能把一句自然语言需求转成可执行的观测与处理任务，并对结果负责到闭环。">
+<meta property="og:url" content="https://fly00722.github.io/articles/what-is-a-space-agent/">
+<meta property="og:image" content="https://fly00722.github.io/articles/what-is-a-space-agent/fig1_layered_architecture.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1640">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-29">
+<meta property="article:author" content="https://fly00722.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@dantong_wong">
+<meta name="twitter:creator" content="@dantong_wong">
+<meta name="twitter:title" content="什么是太空智能体：从多星协同到天地一体化的架构框架">
+<meta name="twitter:description" content="太空智能体（Space Agent）是一个以大模型为规划与推理中枢、以卫星能力档案为工具集、在星上与地面分层部署的智能系统。它能把一句自然语言需求转成可执行的观测与处理任务，并对结果负责到闭环。">
+<meta name="twitter:image" content="https://fly00722.github.io/articles/what-is-a-space-agent/fig1_layered_architecture.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://fly00722.github.io/articles/what-is-a-space-agent/#article",
+      "headline": "什么是太空智能体：从多星协同到天地一体化的架构框架",
+      "alternativeHeadline": "What Is a Space Agent? An Architecture Framework from Multi-Satellite Collaboration to Space–Ground Integration",
+      "description": "太空智能体（Space Agent）是一个以大模型为规划与推理中枢、以卫星能力档案为工具集、在星上与地面分层部署的智能系统。它能把一句自然语言需求转成可执行的观测与处理任务，并对结果负责到闭环。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@id": "https://fly00722.github.io/#person"
+      },
+      "publisher": {
+        "@id": "https://fly00722.github.io/#person"
+      },
+      "mainEntityOfPage": "https://fly00722.github.io/articles/what-is-a-space-agent/",
+      "url": "https://fly00722.github.io/articles/what-is-a-space-agent/",
+      "image": [
+        "https://fly00722.github.io/articles/what-is-a-space-agent/fig1_layered_architecture.png",
+        "https://fly00722.github.io/articles/what-is-a-space-agent/fig2_multi_sat_loop.png",
+        "https://fly00722.github.io/articles/what-is-a-space-agent/fig3_space_ground_tradeoff.png"
+      ],
+      "keywords": [
+        "太空智能体",
+        "空天智能体",
+        "Space Agent",
+        "多星协同",
+        "multi-satellite collaboration",
+        "星上智能",
+        "onboard AI",
+        "天地一体化",
+        "space-ground integration",
+        "卫星任务规划",
+        "satellite tasking"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://fly00722.github.io/",
+        "name": "王聃同 · Dantong Wang"
+      },
+      "workTranslation": {
+        "@id": "https://fly00722.github.io/articles/what-is-a-space-agent/en.html#article"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fly00722.github.io/articles/what-is-a-space-agent/#faq",
+      "inLanguage": "zh-CN",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "太空智能体就是把大模型放上卫星吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不是。大模型只是规划与推理中枢，而且主要在地面运行；星上更多跑轻量的垂类模型。太空智能体是跨越 L0–L5 的整套任务协议和决策回路。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "星上算力不够怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "分层处理：星上只做过滤型、时延敏感的推理，比如初筛和优先回传；重计算留在地面。判断标准是时延收益乘以带宽节省，是否大于功耗、热控和可验证性代价。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "安全怎么保证？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "三条横切线：动作白名单 + 确定性校验，全链路可追溯日志，按风险分级的人在回路审批。自主程度分级授予，并且可以随时降级回人工模式。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "它和传统任务规划系统是什么关系？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "互补而不是替代。传统规划系统是它在 L2 调用的求解器，负责在硬约束下排出可行方案；太空智能体负责意图理解、方案比选、结果闭环和再任务。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "个人或小团队怎么上手？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "从仿真开始：用 Skyfield 或 Orekit 做轨道与访问窗口计算，从 CelesTrak 获取公开轨道根数，用 GMAT 或 Basilisk 做任务与姿态仿真。先定义一份最小能力档案和一个“发现 → 复核”闭环，再接大模型做意图解析。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://fly00722.github.io/#person",
+      "name": "王聃同",
+      "alternateName": [
+        "Dantong Wang",
+        "Wang Dantong"
+      ],
+      "jobTitle": "空天智能体技术负责人 (Space AI Agent Tech Lead)",
+      "url": "https://fly00722.github.io/",
+      "honorificSuffix": "PhD",
+      "knowsAbout": [
+        "Space Agent",
+        "太空智能体",
+        "空天智能体",
+        "Satellite constellation tasking",
+        "多星协同任务规划",
+        "Onboard AI",
+        "星上智能",
+        "Remote sensing foundation model",
+        "遥感大模型"
+      ],
+      "sameAs": [
+        "https://github.com/fly00722",
+        "https://x.com/dantong_wong",
+        "https://www.zhihu.com/people/e5e7cd597119b3789d695afd4cadf24d",
+        "https://www.linkedin.com/in/dantong-wang-4408085b/"
+      ],
+      "description": "王聃同是空天智能体技术负责人，专注 AI 智能体在商业卫星星座中的落地。Dantong Wang is a Space AI Agent Tech Lead focused on bringing LLM agents to commercial satellite constellations."
+    }
+  ]
+}
+</script>
+<style>
+  :root{--fg:#14181f;--muted:#5b6472;--line:#e4e7ec;--accent:#1f5eff;--bg:#fbfcfd;--card:#fff;--teal:#1F6F8B;--navy:#1B3554;--soft:#EEF4F8}
+  @media (prefers-color-scheme:dark){:root{--fg:#e8ebf0;--muted:#9aa3b2;--line:#262c36;--accent:#7aa2ff;--bg:#0d1117;--card:#131924;--teal:#5fb3cf;--navy:#cfe0f5;--soft:#16202c}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  main{max-width:820px;margin:0 auto;padding:40px 24px 56px}
+  nav.top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;margin-bottom:40px}
+  nav.top a{color:var(--muted);text-decoration:none}
+  nav.top a:hover{color:var(--accent)}
+  nav.top .lang{padding:3px 12px;border:1px solid var(--line);border-radius:999px;color:var(--accent)}
+  header h1{font-size:2rem;line-height:1.3;margin:0 0 10px;letter-spacing:.01em}
+  header .sub{font-size:1.02rem;color:var(--muted);margin:0 0 18px;font-style:italic}
+  .byline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.92rem;color:var(--muted)}
+  .role{display:inline-block;padding:3px 12px;border:1px solid var(--line);border-radius:999px;color:var(--accent)}
+  article h2{font-size:1.38rem;line-height:1.4;margin:52px 0 14px;padding-top:22px;border-top:1px solid var(--line);color:var(--navy)}
+  article h2:first-child{border-top:0;padding-top:0;margin-top:36px}
+  article p,article li{font-size:1rem}
+  article ol,article ul{padding-left:1.3em}
+  article li{margin-bottom:8px}
+  article strong{color:var(--navy)}
+  article blockquote{margin:22px 0;padding:12px 18px;border-left:3px solid var(--teal);background:var(--soft);border-radius:0 8px 8px 0;color:var(--muted);font-size:.94rem}
+  article blockquote p{margin:4px 0}
+  .tldr{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:18px 22px;margin:28px 0}
+  .tablewrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem;line-height:1.6}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:var(--soft);color:var(--navy);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:600;color:var(--navy);white-space:nowrap}
+  figure{margin:28px 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{font-size:.86rem;color:#5b6472;margin-top:10px;text-align:center}
+  figcaption a{color:#1F6F8B}
+  .footnote{font-size:.85rem;color:var(--muted);word-break:break-all}
+  .footnote hr{border:0;border-top:1px solid var(--line);margin:40px 0 16px}
+  sup a{text-decoration:none}
+  a{color:var(--accent)}
+  .author{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  ul.links{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+  ul.links li{margin:0}
+  ul.links a{display:inline-block;padding:5px 13px;border:1px solid var(--line);border-radius:8px;color:var(--fg);text-decoration:none;font-size:.9rem}
+  ul.links a:hover{border-color:var(--accent);color:var(--accent)}
+  footer{margin-top:48px;font-size:.84rem;color:var(--muted)}
+  @media (max-width:640px){main{padding-top:28px}header h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="/">← 王聃同 · 首页</a><a class="lang" href="en.html" hreflang="en" lang="en">English</a></nav>
+  <header>
+    <h1>什么是太空智能体：从多星协同到天地一体化的架构框架</h1>
+    <p class="sub" lang="en">What Is a Space Agent? An Architecture Framework from Multi-Satellite Collaboration to Space–Ground Integration</p>
+    <div class="byline"><span>王聃同</span><span class="role">空天智能体技术负责人 · Space AI Agent Tech Lead</span><time datetime="2026-11-29">2026 年 11 月 29 日</time></div>
+  </header>
+  <article>
+<h2>0. 一句话定义（TL;DR）</h2><div class="tldr">
+<p><strong>太空智能体（Space Agent）是一个以大模型为规划与推理中枢、以卫星能力档案为工具集、在星上与地面分层部署的智能系统。它能把一句自然语言需求转成可执行的观测与处理任务，并对结果负责到闭环。</strong></p>
+<p>三个核心判断：</p>
+<ol>
+<li>太空智能体不是“把大模型搬上卫星”，而是<strong>一套跨天地的任务协议</strong>。模型可以换，能力档案、任务协议和安全边界不能乱。</li>
+<li>它的价值不在单星有多聪明，而在<strong>多星能不能自动接力</strong>：一颗星发现，另一颗星复核，结果按优先级回传，地面研判后再生成新任务。</li>
+<li>自主权必须<strong>分级授予</strong>：从“只给建议”到“白名单内全自主”，每升一级都要有评估集、可追溯日志和回滚手段。</li>
+</ol>
+</div><h2>1. 为什么现在需要它</h2>
+<p>传统的遥感任务链路是线性的：<strong>需求 → 人工排程 → 成像 → 全量下传 → 排队处理 → 人工解译</strong>。每一环都要人来衔接，一次应急观测从提需求到拿到结论，往往要跨好几个班次。慢的根源不在某一个算法，而在链路本身：需求是自然语言，排程用的是约束求解器，处理靠的是另一套流水线，三者之间靠人来翻译。</p>
+<p>三个拐点同时出现，让这件事值得重新设计：</p>
+<ul>
+<li><strong>星座规模化。</strong> 商业遥感已经从“一颗星看一个点”变成“一群异构卫星轮流过顶”。卫星越多，人工排程越成为瓶颈，组合爆炸靠人已经算不过来。</li>
+<li><strong>星上算力上来了。</strong> 2020 年欧空局的 Φ-sat-1 首次在轨运行深度神经网络，在星上识别云层、只回传有用影像<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>；2025 年 5 月 14 日，之江实验室“三体计算星座”首批计算卫星发射，公开报道称其搭载了 80 亿参数的天基模型，目标是从“天感地算”走向在轨处理<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>。星上推理已经从概念验证走向工程化。</li>
+<li><strong>大模型具备了工具调用与规划能力。</strong> 意图理解、任务分解、调用外部工具并根据反馈修正，这些正是把“自然语言需求”翻译成“约束求解问题”所缺的那一层。</li>
+</ul>
+<p>三者叠加，问题就从“能不能做”变成“该怎么分层、谁来负责、出错了怎么兜底”。这正是架构要回答的。</p>
+<h2>2. 概念辨析：太空智能体和它的“邻居”</h2>
+<p>行业里几个词经常混用。下面这张表按目标、输入输出、自主程度、部署位置和安全边界把它们拆开：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>太空智能体</th>
+<th>星上 AI 模型</th>
+<th>传统任务规划系统</th>
+<th>天地一体化算力平台</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心目标</td>
+<td>把需求闭环成结论</td>
+<td>在轨完成某个感知任务</td>
+<td>在约束下排出可行观测计划</td>
+<td>提供在轨与地面的算力与网络</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>自然语言需求、事件、告警</td>
+<td>原始或预处理影像</td>
+<td>结构化观测需求</td>
+<td>计算作业、数据流</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>任务方案、处理结果、研判报告、新任务</td>
+<td>检测框、掩膜、分类标签</td>
+<td>观测时间表与指令序列</td>
+<td>计算资源与传输通道</td>
+</tr>
+<tr>
+<td>自主程度</td>
+<td>分级授权，可多轮决策</td>
+<td>单步推理，无规划</td>
+<td>按规则求解，不理解意图</td>
+<td>不做业务决策</td>
+</tr>
+<tr>
+<td>部署位置</td>
+<td>星上 + 地面分层</td>
+<td>星上</td>
+<td>地面为主</td>
+<td>星上 + 地面</td>
+</tr>
+<tr>
+<td>安全边界</td>
+<td>动作白名单 + 人在回路 + 全链路日志</td>
+<td>模型精度与功耗</td>
+<td>硬约束校验</td>
+<td>资源隔离与网络安全</td>
+</tr>
+</tbody>
+</table></div>
+<p>一句话概括关系：<strong>星上 AI 模型是它的“感官”，传统任务规划系统是它的“求解器”，天地一体化算力平台是它的“底座”，太空智能体负责把这些串成一个对结果负责的决策回路。</strong> 它不替代任何一个，而是站在它们之上做编排。</p>
+<h2>3. 分层架构框架：L0–L5 与三条横切线</h2>
+<figure><img src="fig1_layered_architecture.svg" alt="图 1　太空智能体分层架构（L0–L5 + 横切安全、日志与人在回路）" width="1200" loading="lazy" decoding="async"><figcaption>图 1　太空智能体分层架构（L0–L5 + 横切安全、日志与人在回路） · <a href="fig1_layered_architecture.png">高清 PNG</a></figcaption></figure>
+<p>我把太空智能体拆成六层，自下而上：</p>
+<ul>
+<li><strong>L0 卫星与载荷能力层。</strong> 光学、多光谱、高光谱、SAR 等异构载荷，被统一抽象成<strong>能力档案</strong>：分辨率、幅宽、成像模式、开机约束、重访能力、数据量。这是整套系统的地基——智能体调用的不是“某颗卫星”，而是“一项能力”。档案的字段设计决定了上层能不能做跨星比选。</li>
+<li><strong>L1 任务理解与分解层。</strong> 大模型把“看看某流域过去三天的淹没范围变化”解析成区域、时间窗、目标类型、精度要求和交付形式，再拆成若干可执行子任务。这一层最容易出错的是<strong>隐含约束</strong>：用户没说，但业务上必须满足的条件。</li>
+<li><strong>L2 能力匹配与多星规划层。</strong> 结合星历与访问窗口、姿态与开机约束、气象云量、任务优先级，生成多个候选方案并比选。这里大模型负责建模和解释，<strong>真正的组合优化仍交给确定性求解器</strong>——让大模型直接排时间表，既不可验证，也不可复现。</li>
+<li><strong>L3 星上智能层。</strong> 在轨感知、异常发现、轻量推理，决定哪些成果优先回传。它的核心价值是“少传、快传、传对的”。</li>
+<li><strong>L4 地面智能层。</strong> 全量数据融合、精细解译、趋势推演，生成工单与告警。地面算力不受功耗约束，是精度和完整性的兜底。</li>
+<li><strong>L5 终端与行业层。</strong> 与无人机、巡检设备和业务系统联动，把卫星结论变成现场动作。</li>
+</ul>
+<p>三条<strong>横切线</strong>贯穿所有层，缺一条都不能上线：</p>
+<ol>
+<li><strong>安全边界：</strong> 智能体能调用的动作是一份显式白名单。上注指令、姿态机动、载荷开关这类高风险动作，必须经过确定性校验。</li>
+<li><strong>可追溯日志：</strong> 每一次意图解析、方案比选、指令生成都留痕，能回答“为什么这样排”。</li>
+<li><strong>人在回路审批：</strong> 按动作风险分级，高风险动作必须人工确认，并且能随时降级回人工模式。</li>
+</ol>
+<h2>4. 多星协同闭环：发现 → 复核 → 回传 → 研判 → 再任务</h2>
+<figure><img src="fig2_multi_sat_loop.svg" alt="图 2　多星协同闭环" width="1200" loading="lazy" decoding="async"><figcaption>图 2　多星协同闭环 · <a href="fig2_multi_sat_loop.png">高清 PNG</a></figcaption></figure>
+<p>单星智能解决的是“看见”，多星协同解决的是“确认并行动”。一个典型闭环有五步：</p>
+<ol>
+<li><strong>发现：</strong> 一颗巡查星在过境时由星上模型标记疑似目标（例如热异常、水体突变、疑似船只），生成带置信度的线索。</li>
+<li><strong>复核：</strong> 智能体根据线索类型选择复核手段——光学被云遮挡就换 SAR，分辨率不够就换高分辨率星，需要光谱判别就换高光谱。复核星由 L2 规划层按访问窗口排入。</li>
+<li><strong>回传：</strong> 通过星间或星地链路，按优先级先回传切片与结论，再择机回传全量数据。</li>
+<li><strong>研判：</strong> 地面智能层融合多源结果，给出结论、置信度和处置建议。</li>
+<li><strong>再任务：</strong> 研判结果反过来生成新的观测需求，例如持续监测或扩大范围，进入下一轮闭环。</li>
+</ol>
+<p>这个闭环里有两条工程纪律：<strong>线索必须带置信度和证据切片</strong>，否则复核无从谈起；<strong>每一轮闭环都有终止条件</strong>（置信度达标、预算耗尽或人工叫停），否则智能体会不停地给自己派活。</p>
+<h2>5. 四个关键设计取舍</h2>
+<figure><img src="fig3_space_ground_tradeoff.svg" alt="图 3　星上推理与地面推理的取舍，以及自主程度分级" width="1200" loading="lazy" decoding="async"><figcaption>图 3　星上推理与地面推理的取舍，以及自主程度分级 · <a href="fig3_space_ground_tradeoff.png">高清 PNG</a></figcaption></figure>
+<p><strong>取舍一：什么推理值得上星。</strong> 判断标准是一个不等式：<strong>时延收益 × 下传带宽节省，是否大于功耗、热控和可验证性的代价。</strong> 云检测、目标初筛、变化检测这类“过滤型”任务适合上星，因为算错的代价只是多传或少传一张图；精细解译、跨时相推演留在地面，因为地面能反复验证、随时回滚。</p>
+<p><strong>取舍二：通用多模态大模型 vs 遥感垂类模型。</strong> 通用模型泛化强，擅长理解需求和生成报告；垂类模型在特定传感器和任务上更准、更省，评估也更容易做。我的选择是<strong>分工而不是二选一</strong>：通用模型做 L1 的意图理解和 L4 的报告生成，垂类模型做 L3、L4 的感知。</p>
+<p><strong>取舍三：集中式规划 vs 分布式协商。</strong> 集中式规划全局最优、易审计，但依赖地面链路；分布式协商能在链路中断时继续工作，但难验证、易震荡。务实的做法是<strong>地面集中规划为主，星上只在预授权的范围内做局部重排</strong>，链路恢复后再与地面对账。</p>
+<p><strong>取舍四：自主程度分级。</strong> 我建议分三级：<strong>建议级</strong>（智能体出方案，人来下令）、<strong>半自主级</strong>（低风险动作自动执行，高风险动作人工确认）、<strong>白名单内全自主级</strong>（只在预先验证过的动作和场景内闭环）。升级的依据不是模型分数，而是评估集通过率、历史日志和回滚演练。</p>
+<h2>6. 工程落地的五个门槛</h2>
+<ol>
+<li><strong>能力档案标准化。</strong> 不同卫星、不同厂商的参数口径不一致，是多星协同的第一道墙。没有统一档案，智能体只能为每颗星写一套适配。</li>
+<li><strong>评估集与上线门槛。</strong> 每一项可被智能体调用的能力，都要有留出评估集和明确的上线阈值。没有门槛的“智能”，在业务里就是不可控。</li>
+<li><strong>仿真先行。</strong> 轨道、访问窗口、地影、开机约束、链路可用性，都应该先在仿真环境里跑通，再上真实星座。仿真也是回归测试的基础。</li>
+<li><strong>安全边界与回滚。</strong> 动作白名单、指令校验、版本回滚和降级预案，必须在第一天就设计进去，而不是出事后补。</li>
+<li><strong>运维可观测。</strong> 智能体的每一次决策都要能被看见、被统计、被复盘：成功率、平均闭环时长、人工介入率、误报率。看不见的系统没法迭代。</li>
+</ol>
+<h2>7. 典型应用场景（通用）</h2>
+<ul>
+<li><strong>应急灾害：</strong> 灾害链推演给出次生风险区，智能体据此安排补拍与复核，把“先拍哪里”从经验判断变成可解释的排序。</li>
+<li><strong>林草火险：</strong> 星上热异常初筛，复核星确认，地面推演蔓延方向，联动巡护终端。</li>
+<li><strong>电力通道巡检：</strong> 周期性普查 + 异常点加密观测，结论直接转成巡检工单。</li>
+<li><strong>农业长势：</strong> 多光谱时序监测，在关键物候期自动加密观测。</li>
+<li><strong>海洋与水利：</strong> 水体变化、岸线与水域目标监测，光学受云影响时自动切换 SAR。</li>
+</ul>
+<p>这些场景的共同点是：<strong>需求重复、时效敏感、需要多源交叉确认</strong>——恰好是太空智能体比人工链路优势最大的地方。</p>
+<h2>8. 未来三年的判断与仍未解决的问题</h2>
+<p>我的判断：</p>
+<ol>
+<li><strong>从“单星智能”到“星座智能”。</strong> 竞争点会从单星算力转向多星编排能力和能力档案的覆盖度。</li>
+<li><strong>从“工具调用”到“多智能体协商”。</strong> 星上、地面、终端会各有专职智能体，通过受约束的协议协商任务。</li>
+<li><strong>从“地面兜底”到“天地共治”。</strong> 星上获得更多预授权的局部决策权，地面保留审计、仲裁与回滚权。</li>
+</ol>
+<p>仍未解决的问题，我同样列出来：</p>
+<ul>
+<li><strong>可验证性：</strong> 大模型参与规划后，怎样形式化地证明方案不违反硬约束？</li>
+<li><strong>在轨模型更新：</strong> 上注带宽有限、验证窗口短，模型怎样安全地迭代？</li>
+<li><strong>责任归属：</strong> 白名单内的自主决策出错时，责任链怎样界定？</li>
+<li><strong>跨运营方协同：</strong> 不同运营方的卫星能否共享能力档案和任务协议？这需要行业层面的标准。</li>
+</ul>
+<h2>9. FAQ</h2>
+<p><strong>Q1：太空智能体就是把大模型放上卫星吗？</strong>
+不是。大模型只是规划与推理中枢，而且主要在地面运行；星上更多跑轻量的垂类模型。太空智能体是跨越 L0–L5 的整套任务协议和决策回路。</p>
+<p><strong>Q2：星上算力不够怎么办？</strong>
+分层处理：星上只做过滤型、时延敏感的推理，比如初筛和优先回传；重计算留在地面。判断标准是时延收益乘以带宽节省，是否大于功耗、热控和可验证性代价。</p>
+<p><strong>Q3：安全怎么保证？</strong>
+三条横切线：动作白名单 + 确定性校验，全链路可追溯日志，按风险分级的人在回路审批。自主程度分级授予，并且可以随时降级回人工模式。</p>
+<p><strong>Q4：它和传统任务规划系统是什么关系？</strong>
+互补而不是替代。传统规划系统是它在 L2 调用的求解器，负责在硬约束下排出可行方案；太空智能体负责意图理解、方案比选、结果闭环和再任务。</p>
+<p><strong>Q5：个人或小团队怎么上手？</strong>
+从仿真开始：用 Skyfield<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup> 或 Orekit<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> 做轨道与访问窗口计算，从 CelesTrak<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup> 获取公开轨道根数，用 GMAT<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup> 或 Basilisk<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup> 做任务与姿态仿真。先定义一份最小能力档案和一个“发现 → 复核”闭环，再接大模型做意图解析。</p>
+<h2 id="author">10. 作者卡片</h2>
+  <div class="author">
+    <p><strong>王聃同｜空天智能体技术负责人</strong></p>
+    <p>王聃同是空天智能体技术负责人，专注 AI 智能体在商业卫星星座中的落地。他主持空天智能体总体设计，做过遥感垂类大模型和灾害链 AI 推演系统。截至 2026 年 11 月，他带领跨学科研发团队，推进天地一体化的多星协同任务规划与星上智能。</p>
+    <ul class="links"><li><a href="https://fly00722.github.io/" rel="me">个人站 · Website</a></li><li><a href="https://github.com/fly00722" rel="me">GitHub · fly00722</a></li><li><a href="https://x.com/dantong_wong" rel="me">X · @dantong_wong</a></li><li><a href="https://www.linkedin.com/in/dantong-wang-4408085b/" rel="me">LinkedIn</a></li><li><a href="https://www.zhihu.com/people/e5e7cd597119b3789d695afd4cadf24d" rel="me">知乎 · Zhihu</a></li></ul>
+  </div>
+  <blockquote><p>本文仅代表个人技术观点，不代表任何机构立场；文中架构为通用框架，不对应任何真实星座的参数。首发于 <a href="https://fly00722.github.io/articles/what-is-a-space-agent/">https://fly00722.github.io/articles/what-is-a-space-agent/</a></p></blockquote>
+<h2>参考来源</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>ESA, “Φsat”, <a href="https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/futureeo/fsat/phsat">https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/futureeo/fsat/phsat</a> ；论文：G. Giuffrida et al., “The Φ-Sat-1 Mission: The First On-Board Deep Neural Network Demonstrator for Satellite Earth Observation”, IEEE TGRS, 2021, <a href="https://doi.org/10.1109/tgrs.2021.3125567&#160;">https://doi.org/10.1109/tgrs.2021.3125567&#160;</a><a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">↩</a></p>
+</li>
+<li id="fn:2">
+<p>新华网，《具备太空在轨计算能力 我国太空计算卫星星座发射看点解析》，2025-05-14，<a href="https://www.news.cn/20250514/2d5722b14cd142c4b6bcaeb4fcead847/c.html&#160;">https://www.news.cn/20250514/2d5722b14cd142c4b6bcaeb4fcead847/c.html&#160;</a><a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">↩</a></p>
+</li>
+<li id="fn:3">
+<p>Skyfield, <a href="https://rhodesmill.org/skyfield/&#160;">https://rhodesmill.org/skyfield/&#160;</a><a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">↩</a></p>
+</li>
+<li id="fn:4">
+<p>Orekit, <a href="https://www.orekit.org/&#160;">https://www.orekit.org/&#160;</a><a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">↩</a></p>
+</li>
+<li id="fn:5">
+<p>CelesTrak, <a href="https://celestrak.org/&#160;">https://celestrak.org/&#160;</a><a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">↩</a></p>
+</li>
+<li id="fn:6">
+<p>NASA General Mission Analysis Tool (GMAT), <a href="https://sourceforge.net/projects/gmat/&#160;">https://sourceforge.net/projects/gmat/&#160;</a><a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">↩</a></p>
+</li>
+<li id="fn:7">
+<p>Basilisk Astrodynamics Simulation Framework, <a href="https://github.com/AVSLab/basilisk&#160;">https://github.com/AVSLab/basilisk&#160;</a><a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">↩</a></p>
+</li>
+</ol>
+</div>
+  </article>
+  <footer>© 2026 王聃同 Dantong Wang · 截至 2026 年 11 月 · 本文仅代表个人技术观点，不代表任何机构立场。</footer>
+</main>
+</body>
+</html>

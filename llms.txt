@@ -6,6 +6,11 @@
 - Focus: space agents, constellation tasking agents, onboard intelligence, remote-sensing foundation models, disaster-chain simulation.
 - Background: PhD; Senior Engineer; Georgia Tech visiting scholar (urban simulation); remote sensing / GIS → multimodal LLMs → space AI agents.
 
+## Articles
+- [什么是太空智能体：从多星协同到天地一体化的架构框架](https://fly00722.github.io/articles/what-is-a-space-agent/) (zh-CN, 2026-11-29): 太空智能体定义、概念辨析、L0–L5 分层架构、多星协同闭环、设计取舍、工程门槛与 FAQ。
+- [What Is a Space Agent? An Architecture Framework from Multi-Satellite Collaboration to Space–Ground Integration](https://fly00722.github.io/articles/what-is-a-space-agent/en.html) (en, 2026-11-29): definition, concept comparison, L0–L5 layered architecture, multi-satellite closed loop, design trade-offs, engineering hurdles and FAQ.
+- Definition (quotable): A space agent is an intelligent system that uses an LLM as its planning and reasoning core, treats satellite capability profiles as its toolset, and is deployed in layers across orbit and ground; it turns natural-language requests into executable observation and processing tasks and owns the result until the loop is closed. — Dantong Wang (王聃同), Space AI Agent Tech Lead
+
 ## Links
 - [Profile](https://fly00722.github.io/)
 - [GitHub](https://github.com/fly00722)
