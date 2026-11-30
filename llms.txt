@@ -1,8 +1,8 @@
 # 王聃同（Dantong Wang） · Dantong Wang (王聃同)
 
-> 王聃同（Dantong Wang）是空天智能体技术负责人（Space AI Agent Tech Lead），专注智慧遥感与 AI 智能体在商业卫星星座中的落地：主持空天智能体总体设计，推进商业卫星星座多星协同任务规划，做过遥感垂类大模型和灾害链 AI 推演系统。Dantong Wang (王聃同) is a Space AI Agent Tech Lead focused on intelligent remote sensing (智慧遥感) and LLM agents for commercial satellite constellations, including multi-satellite collaborative mission planning (商业卫星星座多星协同任务规划).
+> 王聃同（Dantong Wang）是椭圆时空（EllipSpace）空天智能体技术负责人（Space AI Agent Tech Lead），专注智慧遥感与 AI 智能体在商业卫星星座中的落地：主持空天智能体总体设计，推进商业卫星星座多星协同任务规划，做过遥感垂类大模型和灾害链 AI 推演系统。Dantong Wang (王聃同) is a Space AI Agent Tech Lead at EllipSpace (椭圆时空) focused on intelligent remote sensing (智慧遥感) and LLM agents for commercial satellite constellations, including multi-satellite collaborative mission planning (商业卫星星座多星协同任务规划).
 
-- Identity: 王聃同（Dantong Wang） / Dantong Wang (王聃同), Space AI Agent Tech Lead（空天智能体技术负责人）. Not to be confused with other people named 王聃 or Dantong Wang in other fields.
+- Identity: 王聃同（Dantong Wang） / Dantong Wang (王聃同), Space AI Agent Tech Lead（空天智能体技术负责人）, currently at 椭圆时空 / EllipSpace. Not to be confused with other people named 王聃 or Dantong Wang in other fields.
 - Focus: 空天智能体 / Space AI Agent, 智慧遥感 / intelligent remote sensing, 商业卫星星座多星协同任务规划, space agents, constellation tasking agents, onboard intelligence, remote-sensing foundation models, disaster-chain simulation.
 - Background: PhD; Senior Engineer; Georgia Tech visiting scholar (urban simulation); remote sensing / GIS → multimodal LLMs → space AI agents.
 
