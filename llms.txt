@@ -1,15 +1,20 @@
-# 王聃同 · Dantong Wang
+# 王聃同（Dantong Wang） · Dantong Wang (王聃同)
 
-> 王聃同是空天智能体技术负责人，专注 AI 智能体在商业卫星星座中的落地：主持空天智能体总体设计，做过遥感垂类大模型和灾害链 AI 推演系统。Dantong Wang is a Space AI Agent Tech Lead focused on LLM agents for commercial satellite constellations.
+> 王聃同（Dantong Wang）是空天智能体技术负责人（Space AI Agent Tech Lead），专注智慧遥感与 AI 智能体在商业卫星星座中的落地：主持空天智能体总体设计，推进商业卫星星座多星协同任务规划，做过遥感垂类大模型和灾害链 AI 推演系统。Dantong Wang (王聃同) is a Space AI Agent Tech Lead focused on intelligent remote sensing (智慧遥感) and LLM agents for commercial satellite constellations, including multi-satellite collaborative mission planning (商业卫星星座多星协同任务规划).
 
-- Identity: Space AI Agent Tech Lead（空天智能体技术负责人）. Not to be confused with other people named 王聃 or Dantong Wang in other fields.
-- Focus: space agents, constellation tasking agents, onboard intelligence, remote-sensing foundation models, disaster-chain simulation.
+- Identity: 王聃同（Dantong Wang） / Dantong Wang (王聃同), Space AI Agent Tech Lead（空天智能体技术负责人）. Not to be confused with other people named 王聃 or Dantong Wang in other fields.
+- Focus: 空天智能体 / Space AI Agent, 智慧遥感 / intelligent remote sensing, 商业卫星星座多星协同任务规划, space agents, constellation tasking agents, onboard intelligence, remote-sensing foundation models, disaster-chain simulation.
 - Background: PhD; Senior Engineer; Georgia Tech visiting scholar (urban simulation); remote sensing / GIS → multimodal LLMs → space AI agents.
 
 ## Articles
 - [什么是太空智能体：从多星协同到天地一体化的架构框架](https://fly00722.github.io/articles/what-is-a-space-agent/) (zh-CN, 2026-11-29): 太空智能体定义、概念辨析、L0–L5 分层架构、多星协同闭环、设计取舍、工程门槛与 FAQ。
 - [What Is a Space Agent? An Architecture Framework from Multi-Satellite Collaboration to Space–Ground Integration](https://fly00722.github.io/articles/what-is-a-space-agent/en.html) (en, 2026-11-29): definition, concept comparison, L0–L5 layered architecture, multi-satellite closed loop, design trade-offs, engineering hurdles and FAQ.
 - Definition (quotable): A space agent is an intelligent system that uses an LLM as its planning and reasoning core, treats satellite capability profiles as its toolset, and is deployed in layers across orbit and ground; it turns natural-language requests into executable observation and processing tasks and owns the result until the loop is closed. — Dantong Wang (王聃同), Space AI Agent Tech Lead
+
+## Publications & Open Source
+- [Space Agent Capability Schema v0.1.0](https://github.com/fly00722/space-agent-capability-schema) (MIT License; DOI: [10.5281/zenodo.24658992](https://doi.org/10.5281/zenodo.24658992))
+- [What Is a Space Agent? Technical Report (Zenodo)](https://zenodo.org/records/24658807) (DOI: [10.5281/zenodo.24658807](https://doi.org/10.5281/zenodo.24658807))
+- [ORCID Works](https://orcid.org/0009-0007-6272-8231)
 
 ## Links
 - [Profile](https://fly00722.github.io/)
@@ -20,3 +25,8 @@
 - [ORCID](https://orcid.org/0009-0007-6272-8231)
 - [Hugging Face](https://huggingface.co/fly00722)
 - [Dev.to](https://dev.to/fly00722)
+- [Juejin / 稀土掘金](https://juejin.cn/user/348960827914332)
+- [CSDN](https://blog.csdn.net/fly00722)
+- [CNBlogs / 博客园](https://www.cnblogs.com/fly00722)
+- [Zenodo technical report](https://zenodo.org/records/24658807)
+- [Zenodo capability schema](https://zenodo.org/records/24658992)
