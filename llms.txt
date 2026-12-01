@@ -16,6 +16,9 @@
 - [What Is a Space Agent? Technical Report (Zenodo)](https://zenodo.org/records/24658807) (DOI: [10.5281/zenodo.24658807](https://doi.org/10.5281/zenodo.24658807))
 - [ORCID Works](https://orcid.org/0009-0007-6272-8231)
 
+## Media
+- 2026-11 接受中国证券报视频采访：[《走进椭圆时空 天地联动 解锁AI遥感的真实能力》](https://weixin.qq.com/sph/ALRk9Oeeww)。Interviewed by China Securities Journal (WeChat Channels), Nov 2026.
+
 ## Links
 - [Profile](https://fly00722.github.io/)
 - [GitHub](https://github.com/fly00722)
