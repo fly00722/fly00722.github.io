@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多星任务规划：商业卫星星座怎样把一句话需求排成多星接力｜王聃同 · 空天智能体技术负责人</title>
+<meta name="description" content="多星任务规划，是在一群载荷不同的卫星之间，把一个观测需求（区域、时间、目标、时效、交付形式）转成一份按时间排序、可执行、可解释的任务剧本：哪颗星拍、什么时候拍、指令经哪条链路送到它手上、数据经哪个窗口回传，以及结果不确定时由哪颗星、用什么载荷来复核。">
+<meta name="author" content="王聃同 Dantong Wang">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://fly00722.github.io/articles/multi-satellite-mission-planning/">
+<link rel="alternate" hreflang="zh-CN" href="https://fly00722.github.io/articles/multi-satellite-mission-planning/">
+<link rel="alternate" hreflang="en" href="https://fly00722.github.io/articles/multi-satellite-mission-planning/en.html">
+<link rel="alternate" hreflang="x-default" href="https://fly00722.github.io/articles/multi-satellite-mission-planning/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="多星任务规划：商业卫星星座怎样把一句话需求排成多星接力">
+<meta property="og:description" content="多星任务规划，是在一群载荷不同的卫星之间，把一个观测需求（区域、时间、目标、时效、交付形式）转成一份按时间排序、可执行、可解释的任务剧本：哪颗星拍、什么时候拍、指令经哪条链路送到它手上、数据经哪个窗口回传，以及结果不确定时由哪颗星、用什么载荷来复核。">
+<meta property="og:url" content="https://fly00722.github.io/articles/multi-satellite-mission-planning/">
+<meta property="og:image" content="https://fly00722.github.io/articles/multi-satellite-mission-planning/fig1_six_layer_pipeline.svg">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-09T14:58:41+08:00">
+<meta property="article:author" content="https://fly00722.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@dantong_wong">
+<meta name="twitter:creator" content="@dantong_wong">
+<meta name="twitter:title" content="多星任务规划：商业卫星星座怎样把一句话需求排成多星接力">
+<meta name="twitter:description" content="多星任务规划，是在一群载荷不同的卫星之间，把一个观测需求（区域、时间、目标、时效、交付形式）转成一份按时间排序、可执行、可解释的任务剧本：哪颗星拍、什么时候拍、指令经哪条链路送到它手上、数据经哪个窗口回传，以及结果不确定时由哪颗星、用什么载荷来复核。">
+<meta name="twitter:image" content="https://fly00722.github.io/articles/multi-satellite-mission-planning/fig1_six_layer_pipeline.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://fly00722.github.io/articles/multi-satellite-mission-planning/#article",
+      "headline": "多星任务规划：商业卫星星座怎样把一句话需求排成多星接力",
+      "alternativeHeadline": "Multi-Satellite Mission Planning: How a Constellation Turns One Request into a Relay",
+      "description": "多星任务规划，是在一群载荷不同的卫星之间，把一个观测需求（区域、时间、目标、时效、交付形式）转成一份按时间排序、可执行、可解释的任务剧本：哪颗星拍、什么时候拍、指令经哪条链路送到它手上、数据经哪个窗口回传，以及结果不确定时由哪颗星、用什么载荷来复核。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-09T14:58:41+08:00",
+      "dateModified": "2026-12-09T14:58:41+08:00",
+      "author": {
+        "@id": "https://fly00722.github.io/#person"
+      },
+      "publisher": {
+        "@id": "https://fly00722.github.io/#person"
+      },
+      "mainEntityOfPage": "https://fly00722.github.io/articles/multi-satellite-mission-planning/",
+      "url": "https://fly00722.github.io/articles/multi-satellite-mission-planning/",
+      "image": [
+        "https://fly00722.github.io/articles/multi-satellite-mission-planning/fig1_six_layer_pipeline.svg"
+      ],
+      "keywords": [
+        "多星任务规划",
+        "multi-satellite mission planning",
+        "商业卫星星座",
+        "commercial satellite constellation",
+        "卫星任务规划",
+        "satellite tasking",
+        "多星协同",
+        "multi-satellite collaboration",
+        "空天智能体",
+        "Space AI Agent",
+        "时空智能体",
+        "Spatiotemporal AI Agent"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://fly00722.github.io/",
+        "name": "王聃同 · Dantong Wang"
+      },
+      "workTranslation": {
+        "@id": "https://fly00722.github.io/articles/multi-satellite-mission-planning/en.html#article"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fly00722.github.io/articles/multi-satellite-mission-planning/#faq",
+      "inLanguage": "zh-CN",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "多星任务规划和传统的卫星任务规划有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "传统任务规划主要解决“在约束下排出可行的观测时间表”。多星任务规划在此之上多了三件事：跨载荷的能力匹配、指令与数据的链路编排，以及根据执行结果触发的复观测和重规划。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么不让大模型直接排观测计划？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "排计划要满足硬约束，结果要可验证、可复现、可追责。大模型适合理解需求和解释方案，但排程本身交给确定性的轨道计算和规则评分更稳妥。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "云量预报不准，会不会反而排错？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "会有这种风险，所以要把预报当成带不确定性的输入：标注来源和获取时刻，预报缺失时不判、不阻断，并保留 SAR 等不受云影响的备份。规划结果里写清哪些判断用了气象、哪些没用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "什么情况下会调度第二颗星复核？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "主要看几类判据：置信度与事件严重程度的组合、影像质量问题的归因、本星能力缺口、多算法分歧或分布外样本，以及业务要求的交叉验证。复核方式包括同星下次过境、邻星尽快复观测和异源载荷复核。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "紧急任务插进来，原来的计划怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "需要显式的优先级与占用规则：高优先级任务可以抢占低优先级任务占用的资源，但已经上注、即将执行的任务不宜随意改动。每次调整都要留痕，说明为什么让位。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "多星任务规划和时空智能体是什么关系？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "多星任务规划决定“谁、何时、看哪里”；时空推演判断“接下来会怎样演变”，并据此提出下一轮观测需求。两者通过“再任务”接成闭环，这也是时空智能体在空天场景里的一个落点。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "个人或小团队怎样上手多星任务规划？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "从仿真开始：用 Orekit 或 Skyfield 做轨道与访问窗口计算，先实现“候选过点 → 逐过点筛选 → 评分选星”三步，给每个落选过点写明原因；再加入气象联动和链路时序检查；最后接上置信度评估和复观测回路。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://fly00722.github.io/#person",
+      "name": "王聃同",
+      "alternateName": [
+        "Dantong Wang",
+        "Wang Dantong",
+        "王聃同（Dantong Wang）",
+        "Dantong Wang (王聃同)"
+      ],
+      "jobTitle": "空天智能体技术负责人 (Space AI Agent Tech Lead)",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "椭圆时空",
+        "alternateName": [
+          "EllipSpace",
+          "椭圆时空（北京）科技有限公司",
+          "EllipSpace (Beijing) Technology Co., Ltd."
+        ],
+        "url": "https://www.ellipspace.com/"
+      },
+      "url": "https://fly00722.github.io/",
+      "honorificSuffix": "PhD",
+      "knowsAbout": [
+        "Space Agent",
+        "Space AI Agent",
+        "太空智能体",
+        "空天智能体",
+        "Satellite constellation tasking",
+        "多星协同任务规划",
+        "商业卫星星座多星协同任务规划",
+        "Onboard AI",
+        "星上智能",
+        "智慧遥感",
+        "intelligent remote sensing",
+        "Remote sensing foundation model",
+        "遥感大模型"
+      ],
+      "sameAs": [
+        "https://github.com/fly00722",
+        "https://x.com/dantong_wong",
+        "https://www.zhihu.com/people/ozixhha",
+        "https://www.linkedin.com/in/dantong-wang-4408085b/",
+        "https://orcid.org/0009-0007-6272-8231",
+        "https://dev.to/fly00722",
+        "https://huggingface.co/fly00722",
+        "https://juejin.cn/user/348960827914332",
+        "https://blog.csdn.net/fly00722",
+        "https://www.cnblogs.com/fly00722",
+        "https://zenodo.org/records/24658807",
+        "https://zenodo.org/records/24658992"
+      ],
+      "description": "王聃同（Dantong Wang）是椭圆时空（EllipSpace）空天智能体技术负责人，专注智慧遥感与 AI 智能体在商业卫星星座中的落地，并推进商业卫星星座多星协同任务规划。Dantong Wang (王聃同) is a Space AI Agent Tech Lead at EllipSpace (椭圆时空) focused on intelligent remote sensing (智慧遥感) and bringing LLM agents to commercial satellite constellations."
+    }
+  ]
+}
+</script>
+<style>
+  :root{--fg:#14181f;--muted:#5b6472;--line:#e4e7ec;--accent:#1f5eff;--bg:#fbfcfd;--card:#fff;--teal:#1F6F8B;--navy:#1B3554;--soft:#EEF4F8}
+  @media (prefers-color-scheme:dark){:root{--fg:#e8ebf0;--muted:#9aa3b2;--line:#262c36;--accent:#7aa2ff;--bg:#0d1117;--card:#131924;--teal:#5fb3cf;--navy:#cfe0f5;--soft:#16202c}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  main{max-width:820px;margin:0 auto;padding:40px 24px 56px}
+  nav.top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;margin-bottom:40px}
+  nav.top a{color:var(--muted);text-decoration:none}
+  nav.top a:hover{color:var(--accent)}
+  nav.top .lang{padding:3px 12px;border:1px solid var(--line);border-radius:999px;color:var(--accent)}
+  header h1{font-size:2rem;line-height:1.3;margin:0 0 10px;letter-spacing:.01em}
+  header .sub{font-size:1.02rem;color:var(--muted);margin:0 0 18px;font-style:italic}
+  .byline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.92rem;color:var(--muted)}
+  .role{display:inline-block;padding:3px 12px;border:1px solid var(--line);border-radius:999px;color:var(--accent)}
+  article h2{font-size:1.38rem;line-height:1.4;margin:52px 0 14px;padding-top:22px;border-top:1px solid var(--line);color:var(--navy)}
+  article h2:first-child{border-top:0;padding-top:0;margin-top:36px}
+  article h3{font-size:1.12rem;line-height:1.45;margin:34px 0 10px;color:var(--navy)}
+  article p,article li{font-size:1rem}
+  article ol,article ul{padding-left:1.3em}
+  article li{margin-bottom:8px}
+  article strong{color:var(--navy)}
+  article blockquote{margin:22px 0;padding:12px 18px;border-left:3px solid var(--teal);background:var(--soft);border-radius:0 8px 8px 0;color:var(--muted);font-size:.94rem}
+  article blockquote p{margin:4px 0}
+  .tldr{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:18px 22px;margin:28px 0}
+  .tablewrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem;line-height:1.6}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:var(--soft);color:var(--navy);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:600;color:var(--navy);white-space:nowrap}
+  figure{margin:28px 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{font-size:.86rem;color:#5b6472;margin-top:10px;text-align:center}
+  figcaption a{color:#1F6F8B}
+  .footnote{font-size:.85rem;color:var(--muted);word-break:break-all}
+  .footnote hr{border:0;border-top:1px solid var(--line);margin:40px 0 16px}
+  sup a{text-decoration:none}
+  a{color:var(--accent)}
+  .author{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  ul.links{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+  ul.links li{margin:0}
+  ul.links a{display:inline-block;padding:5px 13px;border:1px solid var(--line);border-radius:8px;color:var(--fg);text-decoration:none;font-size:.9rem}
+  ul.links a:hover{border-color:var(--accent);color:var(--accent)}
+  footer{margin-top:48px;font-size:.84rem;color:var(--muted)}
+  @media (max-width:640px){main{padding-top:28px}header h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="/">← 王聃同 · 首页</a><a class="lang" href="en.html" hreflang="en" lang="en">English</a></nav>
+  <header>
+    <h1>多星任务规划：商业卫星星座怎样把一句话需求排成多星接力</h1>
+    <p class="sub" lang="en">Multi-Satellite Mission Planning: How a Constellation Turns One Request into a Relay</p>
+    <div class="byline"><span>王聃同</span><span class="role">椭圆时空 空天智能体技术负责人 · Space AI Agent Tech Lead at EllipSpace</span><time datetime="2026-12">2026 年 12 月</time></div>
+  </header>
+  <article>
+<h2>0. 一句话定义（TL;DR）</h2><div class="tldr">
+<p><strong>多星任务规划，是在一群载荷不同的卫星之间，把一个观测需求（区域、时间、目标、时效、交付形式）转成一份按时间排序、可执行、可解释的任务剧本：哪颗星拍、什么时候拍、指令经哪条链路送到它手上、数据经哪个窗口回传，以及结果不确定时由哪颗星、用什么载荷来复核。</strong></p>
+<p>三个判断先放在前面：</p>
+<ol>
+<li>多星任务规划的难点不在轨道计算，而在<strong>把几何、气象、占用、链路和事件置信度放进同一个决策</strong>。过点时刻算得再准，如果那一刻目标上空是云，这次拍摄对光学载荷来说就不成立。</li>
+<li><strong>大模型负责理解需求和解释方案，排时间表交给确定性计算。</strong> 凡是要可验证、可复现、出了错要追责的环节，都不放在语言模型的输出上。</li>
+<li>规划不是排完就结束。<strong>规划、执行、复核是一个闭环</strong>：执行结果的置信度决定要不要再排一次，下游的时空推演决定下一轮该先看哪里。</li>
+</ol>
+</div><h2>1. 问题分解：为什么“单星能不能拍”不等于“多星怎么协同”</h2>
+<p>单星窗口推演回答的是一个几何问题：某颗卫星在未来一段时间里，什么时候经过目标上空，侧摆角和太阳高度角是否满足成像条件。多星任务规划要回答的问题更多，而且彼此牵制：</p>
+<ul>
+<li><strong>选谁拍。</strong> 候选星的载荷不同：宽幅星适合快速发现，高分辨率光学星适合详查，高光谱星适合机理判别，SAR 星能穿云、能在夜间工作。选星不是挑“最早过顶的那颗”，而是挑“在时效内能给出可用结果的那颗”。</li>
+<li><strong>能不能把指令送到。</strong> 地面站对卫星有可见窗口，指令要在拍摄之前上注。若入口星和执行星之间还要经星间链路转发，就多了一段接力路径。</li>
+<li><strong>数据什么时候回来。</strong> 拍摄完成后，要等执行星进入地面站可见窗口才能下传。应急场景下，先回传结论和切片、再择机回传全量数据，顺序本身也是规划的一部分。</li>
+<li><strong>结果不确定怎么办。</strong> 第一次观测可能被云遮挡、可能置信度不足、可能本星载荷只能发现而不能诊断。这时要决定是等同一颗星下次过境，还是立刻调度邻星或换一种载荷。</li>
+<li><strong>插进来的急事怎么办。</strong> 新的高优先级需求进来时，已排好的计划里哪些可以让位、哪些不能动，需要显式的优先级与占用规则。</li>
+</ul>
+<p>所以我把多星任务规划看成一个<strong>带时间约束的多目标分配问题，外加一个事件驱动的重规划回路</strong>。前半部分可以交给轨道计算和评分规则，后半部分取决于执行结果和业务判断。</p>
+<h2>2. 规划链路分层：从需求到任务剧本</h2>
+<p>我把规划链路分成六层。分层的意义是：每一层的输入输出都能单独检查，出了问题能定位到是哪一层的判断错了。</p>
+<figure><img src="fig1_six_layer_pipeline.svg" alt="图 1　六层规划链路：从需求到任务剧本" width="1200" loading="lazy" decoding="async"><figcaption>图 1　六层规划链路：从需求到任务剧本 · <a href="fig1_six_layer_pipeline.svg">SVG 原图</a></figcaption></figure>
+<p><strong>第 1 层：需求结构化。</strong> 把自然语言需求解析成结构化字段：目标区域、时间窗、目标类型、时效等级、需要的载荷能力、交付形式。这一层适合大模型，因为它擅长理解含糊的表达；但它的输出必须经过结构化校验，缺字段或字段冲突时退回人工确认。</p>
+<p><strong>第 2 层：候选过点计算。</strong> 用轨道计算工具推演每颗候选星的过点时刻、侧摆角和太阳高度角，同时计算地面站对每颗星的可见窗口。这一层是确定性的：同一组轨道根数、同一个目标、同一个时间窗，结果必须一致。开源的空间飞行动力学库 Orekit 就是这类计算常用的基础工具之一<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>。</p>
+<p><strong>第 3 层：逐过点筛选。</strong> 对每个候选过点逐道检查：</p>
+<ul>
+<li>过点是否早于指令上注完成（来不及上注的过点不能用）；</li>
+<li>侧摆角是否超限；</li>
+<li>太阳高度角是否过低（对光学载荷）；</li>
+<li>该星在这个时段是否已被其他任务占用；</li>
+<li>过点时刻目标点的预报云量和降水（只对光学载荷）。</li>
+</ul>
+<p><strong>落选的过点要保留在结果里，并写明原因。</strong> 每个过点单独记原因，同一颗星的多个过点可能因为不同原因落选。如果只在卫星层面记一个原因，就会出现“第一个过点侧摆超限、第二个过点云量过厚，结果只显示侧摆超限”这种误导。</p>
+<p><strong>第 4 层：链路编排。</strong> 确定指令从哪个地面站、在哪个窗口上注给哪颗入口星，再沿星间可达关系求到执行星的接力路径；拍摄之后，再找执行星最早的地面站可见窗口作为数据下发窗口。链路编排要满足一条时序不变量：<strong>上注完成 &lt; 接力 ≤ 拍摄 &lt; 下发</strong>。违反这条不变量的剧本应当直接报错，而不是交给用户一份时序错乱的计划。</p>
+<p><strong>第 5 层：多目标选星。</strong> 对通过筛选的候选过点，按响应时间、侧摆角、太阳高度角、成像条件等维度归一化后加权评分，输出主拍星、备份星和逐星理由。权重可以给默认值，也应当允许业务方调整后重算。</p>
+<p><strong>第 6 层：执行、判定与重规划。</strong> 执行后，结果先经过置信度评估：结合模型置信度、多算法一致性、影像质量、几何配准和时空先验，分成“强、弱、保守”三档。强的进入后续处置；弱的和保守的，按事件严重程度决定是并行安排复观测、通知人工，还是只做复观测。</p>
+<p>六层之外有一条横切要求：<strong>诚实标注。</strong> 轨道推演用的是哪套星历、气象用的是哪家预报、哪颗星是规划演示用的配置，都要写进结果。取不到的数据要标明“未参与判定”，而不是默默当成满足条件。</p>
+<h2>3. 三个设计取舍</h2>
+<h3>取舍一：云量预报放在哪里——事后解释，还是筛选的一道闸</h3>
+<p>光学遥感在洪涝期间最尴尬的地方是：越是暴雨和洪水严重的时候，云往往越多。2024 年发表在 <em>ISPRS Journal of Photogrammetry and Remote Sensing</em> 上的一项研究，专门讨论了光学影像被云遮挡时如何重建连续的洪水范围图<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>。对规划来说，这意味着：<strong>只按几何条件选出来的“最佳过点”，有可能拍到的是云。</strong></p>
+<p>我的取舍是把气象前移到第 3 层筛选，作为一道闸，而不是在结果页上附一段天气说明：</p>
+<ul>
+<li><strong>按过点时刻取预报。</strong> 对每个候选过点，取过点时刻目标点的预报云量和降水。预报的时间分辨率前后不一致时（前段逐小时、后段步长更粗），只取邻近的预报步并标注偏差，对不上的记为“气象未知”。</li>
+<li><strong>分档处理，不一票全否。</strong> 云量过高的光学过点直接落选；云量中等的过点保留，但在成像条件上扣分；云量低的不扣分。具体分界按业务校准，不在本文给出。</li>
+<li><strong>SAR 不判云。</strong> 合成孔径雷达不受云影响，对 SAR 过点不做云量判定，并在结果里注明。</li>
+<li><strong>缺失不等于良好。</strong> 预报取不到时，整份剧本的气象状态标为“不可用”，不判、不阻断，并写明“本次未取到气象预报，云量未参与筛选”。同样，降水字段为空只说明“降水未知”，不能当成“无降水”。</li>
+<li><strong>不把云量做成又一个权重。</strong> 云量的作用是“能不能拍”，不是“拍得有多好”。把它做成一个可以随意拖动的权重，会让厚云过点靠其他维度的高分被选中。</li>
+</ul>
+<p>公开气象预报可以作为这类联动的数据来源。例如挪威气象研究所（MET Norway）的 Locationforecast 服务提供全球任意坐标的逐点预报，数据采用 CC BY 4.0 许可<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup>。无论用哪家，都要在结果里标明来源和这份预报的实际获取时刻。</p>
+<h3>取舍二：大模型与求解器的分工——谁理解需求，谁排时间表</h3>
+<p>大模型擅长理解意图、补全隐含信息、把方案讲清楚；它不擅长在一堆硬约束下给出可验证、可复现的排程。我的分工原则是：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>交给谁</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>需求理解与结构化</td>
+<td>大模型 + 结构化校验</td>
+<td>自然语言表达多样，但输出必须符合字段规范</td>
+</tr>
+<tr>
+<td>候选过点与地面站窗口计算</td>
+<td>确定性轨道计算</td>
+<td>必须可复现、可对拍</td>
+</tr>
+<tr>
+<td>逐过点筛选、链路编排、评分选星</td>
+<td>规则与评分函数</td>
+<td>每条落选原因、每个分数都能追溯</td>
+</tr>
+<tr>
+<td>方案解释与报告生成</td>
+<td>大模型</td>
+<td>把已算出的结果讲清楚，不改结果</td>
+</tr>
+<tr>
+<td>灰度场景的辅助判别</td>
+<td>可超时、可跳过的模型算子</td>
+<td>只在规则判不清时兜底，不阻塞主链</td>
+</tr>
+<tr>
+<td>上注指令生成</td>
+<td>模板 + 确定性校验</td>
+<td>高风险动作必须可审计</td>
+</tr>
+</tbody>
+</table></div>
+<p>还有两条更细的边界：</p>
+<ul>
+<li><strong>多算法结论不一致时，不让大模型直接裁决。</strong> 先用校准、集成或规则阈值决定，大模型只负责事后解释、给出可读的理由。仲裁是关键决策，必须可校准、可审计。</li>
+<li><strong>自然语言写的业务规则，不能直接驱动高权限动作。</strong> 先解析成草案，编译成结构化规则，做静态校验，再经人工确认后入库。</li>
+</ul>
+<p>实时主链上，大模型算子应当是“可超时、可回退、可审计”的：超时就走规则兜底，不阻塞主流程。这也是我在上一篇旗舰文<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup>里说的“星上管快，地面管全”的延伸：越靠近实时、越靠近高风险动作，越要交给确定性的部分。</p>
+<h3>取舍三：什么时候叫第二颗星——复核的触发判据与方式</h3>
+<p>“一颗星发现，另一颗星复核”听起来简单，真正难的是<strong>什么情况下值得动用第二颗星</strong>。我把触发判据分成几类，只谈类型，不谈阈值：</p>
+<ol>
+<li><strong>置信度与严重程度的组合。</strong> 低置信度不等于可以忽略。对高后果事件，置信度弱或保守时，应当并行安排复观测并通知人工，而不是因为置信度低就阻断。对低后果事件，可以只安排复观测或回流给算法改进。</li>
+<li><strong>影像质量归因。</strong> 影像本身有云、阴影、雪或配准问题导致结果不可靠时，优先换一种不受同类因素影响的载荷，避免同因再失败。</li>
+<li><strong>能力缺口。</strong> 本星只能发现异常，不能完成诊断，例如只能给出候选类型、给不出定量结果。这时由能力注册表查找具备诊断能力的邻星。</li>
+<li><strong>多算法分歧或分布外样本。</strong> 多个算法结论不一致，或样本落在训练分布之外，且影像质量正常。</li>
+<li><strong>业务需要的交叉验证。</strong> 结论将用于重要处置时，即使单次结果置信度较高，也可能要求异源确认。</li>
+</ol>
+<p>复核方式也有三种，按时效和资源选择：</p>
+<ul>
+<li><strong>同星下次过境复观测</strong>：成本最低，但要等；</li>
+<li><strong>邻星尽快复观测</strong>：响应快，但要看邻星的可达性和占用情况；</li>
+<li><strong>异源载荷复核</strong>：光学失败换 SAR，或反过来，适合排除同类干扰。</li>
+</ul>
+<p>复观测的同时，可以并行在地面做二次推理：用更大的模型、多算法集成或离线高精度模型，对原始影像和已有上下文重新判断。两路结果到齐后收敛：证实的升级处置，证伪的关闭事件并回流算法，仍然模糊的升级人工核查。若连续多次复观测仍无法澄清，对高后果事件宁可按保守方向升级，也不要因为一直“弱”而漏掉。</p>
+<p>还有一个容易忽略的点：<strong>每一轮复观测都要有终止条件</strong>，比如置信度达标、观测资源用尽或人工叫停。否则闭环会不停地给自己派活。</p>
+<h2>4. 场景走查：一次洪涝应急，从需求到交付</h2>
+<p>下面用一个通用的洪涝场景，把六层链路和三个取舍串起来。场景是示意性的，不对应任何具体事件或星座配置。</p>
+<p><strong>需求。</strong> 应急部门提出：“某流域过去两天持续降雨，想知道主干河道沿线哪些地方被淹，未来一天内给我一份结果，并说明下游哪里风险会升高。”</p>
+<p><strong>第 1 层，需求结构化。</strong> 解析出：目标区域是主干河道沿线；时间窗是未来一天；目标类型是水体范围变化；需要能穿云的观测手段作为备选；交付形式是淹没范围矢量、结论说明和下游风险提示。</p>
+<p><strong>第 2、3 层，候选过点与筛选。</strong> 推演候选星的过点。光学星的几个过点几何条件不错，但对齐过点时刻的预报后，发现其中一部分云量过高，落选并标注“云量过厚”；一部分云量中等，保留但扣分。SAR 星的过点不判云，全部进入下一步。若这次没取到气象预报，所有过点照常进入下一步，结果里注明云量未参与筛选。</p>
+<p><strong>第 4 层，链路编排。</strong> 找到最早能上注指令的地面站窗口和入口星，确定到执行星的接力路径，再确定拍摄后的下发窗口。检查时序不变量。</p>
+<p><strong>第 5 层，选星。</strong> 综合响应时间、成像条件和气象，选出主拍星和备份星。如果主拍是光学星但云量中等，备份里保留一颗 SAR 星，以便光学结果不理想时快速切换。</p>
+<p><strong>执行与第 6 层，判定。</strong> 主拍星完成拍摄，星上或地面识别出疑似淹没区，生成带置信度的线索。置信度评估给出“弱”：部分区域被云遮挡，水体边界不完整。由于这是高后果的应急事件，系统并行安排复观测：调度 SAR 邻星在下一个可达窗口复核，同时在地面用多源数据和二次推理补充判断。</p>
+<p><strong>交付。</strong> 先回传结论和切片，说明哪些区域已确认淹没、哪些区域待复核；复核结果到齐后更新结论。</p>
+<p><strong>下游：时空推演。</strong> 淹没范围只是起点。灾害链推演会结合地形、水系、降雨预报和承灾体，推演洪水向下游演进的方向、可能受影响的区域和次生风险。推演结果反过来生成下一轮观测需求：哪些河段需要加密观测，哪些时段最关键。这时，多星任务规划再次启动，为下一轮排出新的剧本。</p>
+<p>这条“观测 → 判定 → 推演 → 再观测”的链路，正是我理解的时空智能体（Spatiotemporal AI Agent）要做的事：它不只回答“现在哪里发生了什么”，还要回答“接下来会怎样演变、因此下一步该看哪里”。空天智能体解决的是跨天地的任务组织，时空智能体强调的是对空间与时间演化的理解和推演，两者在多星任务规划这里接上。</p>
+<h2>5. FAQ</h2>
+<p><strong>Q1：多星任务规划和传统的卫星任务规划有什么区别？</strong>
+传统任务规划主要解决“在约束下排出可行的观测时间表”。多星任务规划在此之上多了三件事：跨载荷的能力匹配、指令与数据的链路编排，以及根据执行结果触发的复观测和重规划。</p>
+<p><strong>Q2：为什么不让大模型直接排观测计划？</strong>
+排计划要满足硬约束，结果要可验证、可复现、可追责。大模型适合理解需求和解释方案，但排程本身交给确定性的轨道计算和规则评分更稳妥。</p>
+<p><strong>Q3：云量预报不准，会不会反而排错？</strong>
+会有这种风险，所以要把预报当成带不确定性的输入：标注来源和获取时刻，预报缺失时不判、不阻断，并保留 SAR 等不受云影响的备份。规划结果里写清哪些判断用了气象、哪些没用。</p>
+<p><strong>Q4：什么情况下会调度第二颗星复核？</strong>
+主要看几类判据：置信度与事件严重程度的组合、影像质量问题的归因、本星能力缺口、多算法分歧或分布外样本，以及业务要求的交叉验证。复核方式包括同星下次过境、邻星尽快复观测和异源载荷复核。</p>
+<p><strong>Q5：紧急任务插进来，原来的计划怎么办？</strong>
+需要显式的优先级与占用规则：高优先级任务可以抢占低优先级任务占用的资源，但已经上注、即将执行的任务不宜随意改动。每次调整都要留痕，说明为什么让位。</p>
+<p><strong>Q6：多星任务规划和时空智能体是什么关系？</strong>
+多星任务规划决定“谁、何时、看哪里”；时空推演判断“接下来会怎样演变”，并据此提出下一轮观测需求。两者通过“再任务”接成闭环，这也是时空智能体在空天场景里的一个落点。</p>
+<p><strong>Q7：个人或小团队怎样上手多星任务规划？</strong>
+从仿真开始：用 Orekit<sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup> 或 Skyfield 做轨道与访问窗口计算，先实现“候选过点 → 逐过点筛选 → 评分选星”三步，给每个落选过点写明原因；再加入气象联动和链路时序检查；最后接上置信度评估和复观测回路。</p>
+<h2 id="author">6. 作者卡片</h2>
+  <div class="author">
+    <p><strong>王聃同｜空天智能体技术负责人</strong></p>
+    <p>王聃同（Dantong Wang）是椭圆时空（EllipSpace）空天智能体技术负责人，专注 AI 智能体在商业卫星星座中的落地：主持空天智能体总体设计，做过遥感垂类大模型和灾害链 AI 推演系统。截至 2026 年 11 月，他带领跨学科研发团队，推进天地一体化的多星协同任务规划与星上智能，并推进时空智能体（Spatiotemporal AI Agent）方向。</p>
+    <ul class="links"><li><a href="https://fly00722.github.io/" rel="me">个人站 · Website</a></li><li><a href="https://github.com/fly00722" rel="me">GitHub · fly00722</a></li><li><a href="https://x.com/dantong_wong" rel="me">X · @dantong_wong</a></li><li><a href="https://www.linkedin.com/in/dantong-wang-4408085b/" rel="me">LinkedIn</a></li><li><a href="https://www.zhihu.com/people/ozixhha" rel="me">知乎 · Zhihu</a></li></ul>
+  </div>
+  <blockquote><p>本文仅代表个人技术观点，不代表任何机构立场；文中方法为通用工程框架，不对应任何真实星座的参数。 首发于 <a href="https://fly00722.github.io/articles/multi-satellite-mission-planning/">https://fly00722.github.io/articles/multi-satellite-mission-planning/</a></p></blockquote>
+<h2>参考来源</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Orekit, <a href="https://www.orekit.org/">https://www.orekit.org/</a> （2008 年以开源许可发布的空间飞行动力学库）&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">↩</a></p>
+</li>
+<li id="fn:2">
+<p>Z. Li, S. Xu, Q. Weng, “Beyond clouds: Seamless flood mapping using Harmonized Landsat and Sentinel-2 time series imagery and water occurrence data”, ISPRS Journal of Photogrammetry and Remote Sensing, 2024-08, <a href="https://doi.org/10.1016/j.isprsjprs.2024.07.022">https://doi.org/10.1016/j.isprsjprs.2024.07.022</a>&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">↩</a></p>
+</li>
+<li id="fn:3">
+<p>MET Norway, Locationforecast 2.0, <a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation">https://api.met.no/weatherapi/locationforecast/2.0/documentation</a> ；许可说明 <a href="https://api.met.no/doc/License">https://api.met.no/doc/License</a> （CC BY 4.0）&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">↩</a></p>
+</li>
+<li id="fn:4">
+<p>王聃同，《什么是太空智能体：从多星协同到天地一体化的架构框架》，2026-11，<a href="https://fly00722.github.io/articles/what-is-a-space-agent/">https://fly00722.github.io/articles/what-is-a-space-agent/</a>&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">↩</a></p>
+</li>
+</ol>
+</div>
+  </article>
+  <footer>© 2026 王聃同 Dantong Wang · 截至 2026 年 11 月 · 本文仅代表个人技术观点，不代表任何机构立场。</footer>
+</main>
+</body>
+</html>

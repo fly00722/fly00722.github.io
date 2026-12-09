@@ -22,4 +22,20 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://fly00722.github.io/articles/multi-satellite-mission-planning/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://fly00722.github.io/articles/multi-satellite-mission-planning/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fly00722.github.io/articles/multi-satellite-mission-planning/en.html"/>
+    <lastmod>2026-12-09T14:58:41+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://fly00722.github.io/articles/multi-satellite-mission-planning/en.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://fly00722.github.io/articles/multi-satellite-mission-planning/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fly00722.github.io/articles/multi-satellite-mission-planning/en.html"/>
+    <lastmod>2026-12-09T14:58:41+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>

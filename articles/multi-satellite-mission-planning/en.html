@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Satellite Mission Planning: How a Constellation Turns One Request into a Relay | Dantong Wang, Space AI Agent Tech Lead</title>
+<meta name="description" content="Multi-satellite mission planning is the job of turning one observation request — an area, a time window, a target, a deadline, a delivery format — into a time-ordered task script across satellites that carry different payloads. The script says which satellite images the target and when, how the command reaches it, which window brings the data back, and, if the result is uncertain, who takes a second look.">
+<meta name="author" content="王聃同 Dantong Wang">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://fly00722.github.io/articles/multi-satellite-mission-planning/en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://fly00722.github.io/articles/multi-satellite-mission-planning/">
+<link rel="alternate" hreflang="en" href="https://fly00722.github.io/articles/multi-satellite-mission-planning/en.html">
+<link rel="alternate" hreflang="x-default" href="https://fly00722.github.io/articles/multi-satellite-mission-planning/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Multi-Satellite Mission Planning: How a Constellation Turns One Request into a Relay">
+<meta property="og:description" content="Multi-satellite mission planning is the job of turning one observation request — an area, a time window, a target, a deadline, a delivery format — into a time-ordered task script across satellites that carry different payloads. The script says which satellite images the target and when, how the command reaches it, which window brings the data back, and, if the result is uncertain, who takes a second look.">
+<meta property="og:url" content="https://fly00722.github.io/articles/multi-satellite-mission-planning/en.html">
+<meta property="og:image" content="https://fly00722.github.io/articles/multi-satellite-mission-planning/fig1_six_layer_pipeline.svg">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-09T14:58:41+08:00">
+<meta property="article:author" content="https://fly00722.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@dantong_wong">
+<meta name="twitter:creator" content="@dantong_wong">
+<meta name="twitter:title" content="Multi-Satellite Mission Planning: How a Constellation Turns One Request into a Relay">
+<meta name="twitter:description" content="Multi-satellite mission planning is the job of turning one observation request — an area, a time window, a target, a deadline, a delivery format — into a time-ordered task script across satellites that carry different payloads. The script says which satellite images the target and when, how the command reaches it, which window brings the data back, and, if the result is uncertain, who takes a second look.">
+<meta name="twitter:image" content="https://fly00722.github.io/articles/multi-satellite-mission-planning/fig1_six_layer_pipeline.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://fly00722.github.io/articles/multi-satellite-mission-planning/en.html#article",
+      "headline": "Multi-Satellite Mission Planning: How a Constellation Turns One Request into a Relay",
+      "alternativeHeadline": "《多星任务规划：商业卫星星座怎样把一句话需求排成多星接力》",
+      "description": "Multi-satellite mission planning is the job of turning one observation request — an area, a time window, a target, a deadline, a delivery format — into a time-ordered task script across satellites that carry different payloads. The script says which satellite images the target and when, how the command reaches it, which window brings the data back, and, if the result is uncertain, who takes a second look.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-09T14:58:41+08:00",
+      "dateModified": "2026-12-09T14:58:41+08:00",
+      "author": {
+        "@id": "https://fly00722.github.io/#person"
+      },
+      "publisher": {
+        "@id": "https://fly00722.github.io/#person"
+      },
+      "mainEntityOfPage": "https://fly00722.github.io/articles/multi-satellite-mission-planning/en.html",
+      "url": "https://fly00722.github.io/articles/multi-satellite-mission-planning/en.html",
+      "image": [
+        "https://fly00722.github.io/articles/multi-satellite-mission-planning/fig1_six_layer_pipeline.svg"
+      ],
+      "keywords": [
+        "multi-satellite mission planning",
+        "多星任务规划",
+        "commercial satellite constellation",
+        "商业卫星星座",
+        "satellite tasking",
+        "卫星任务规划",
+        "multi-satellite collaboration",
+        "多星协同",
+        "Space AI Agent",
+        "空天智能体",
+        "spatiotemporal AI agent",
+        "时空智能体"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://fly00722.github.io/",
+        "name": "王聃同 · Dantong Wang"
+      },
+      "translationOfWork": {
+        "@id": "https://fly00722.github.io/articles/multi-satellite-mission-planning/#article"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fly00722.github.io/articles/multi-satellite-mission-planning/en.html#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is multi-satellite mission planning different from traditional satellite tasking?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Traditional tasking mainly produces a feasible observation timeline under constraints. Multi-satellite mission planning adds three things: capability matching across payloads, orchestration of command and data links, and re-observation and replanning triggered by execution results."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why not let an LLM write the observation schedule directly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A schedule must satisfy hard constraints, and it must be verifiable, reproducible and accountable. LLMs are well suited to understanding requests and explaining plans, but the scheduling itself is safer in deterministic orbit computation and rule-based scoring."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "If the cloud forecast is wrong, won't the plan be wrong?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That risk exists, so treat the forecast as an uncertain input: label its source and retrieval time, neither judge nor block when it is missing, and keep an all-weather backup such as SAR. The plan should state which judgements used weather and which did not."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When is a second satellite tasked to verify?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mainly on these kinds of triggers: confidence combined with event severity, the cause of image-quality problems, a capability gap on the detecting satellite, disagreement between algorithms or out-of-distribution samples, and operational cross-checks. Verification can be the same satellite's next pass, a neighbouring satellite as soon as possible, or a different modality."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to the existing plan when an urgent task comes in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You need explicit priority and occupancy rules. A high-priority task may preempt resources held by lower-priority tasks, but tasks that have already been uploaded and are about to execute should not be changed casually. Every change should be logged with the reason."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does multi-satellite mission planning relate to spatiotemporal AI agents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Planning decides who looks where and when; spatiotemporal simulation judges how the situation will evolve and proposes the next request. Re-tasking closes the loop between them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can an individual or small team get started?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start in simulation. Use Orekit or Skyfield for orbit and access-window computation, and first build three steps: candidate passes, pass-by-pass screening, and scoring. Give every rejected pass a reason. Then add weather and link-timing checks, and finally a confidence assessment and a re-observation loop."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://fly00722.github.io/#person",
+      "name": "王聃同",
+      "alternateName": [
+        "Dantong Wang",
+        "Wang Dantong",
+        "王聃同（Dantong Wang）",
+        "Dantong Wang (王聃同)"
+      ],
+      "jobTitle": "空天智能体技术负责人 (Space AI Agent Tech Lead)",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "椭圆时空",
+        "alternateName": [
+          "EllipSpace",
+          "椭圆时空（北京）科技有限公司",
+          "EllipSpace (Beijing) Technology Co., Ltd."
+        ],
+        "url": "https://www.ellipspace.com/"
+      },
+      "url": "https://fly00722.github.io/",
+      "honorificSuffix": "PhD",
+      "knowsAbout": [
+        "Space Agent",
+        "Space AI Agent",
+        "太空智能体",
+        "空天智能体",
+        "Satellite constellation tasking",
+        "多星协同任务规划",
+        "商业卫星星座多星协同任务规划",
+        "Onboard AI",
+        "星上智能",
+        "智慧遥感",
+        "intelligent remote sensing",
+        "Remote sensing foundation model",
+        "遥感大模型"
+      ],
+      "sameAs": [
+        "https://github.com/fly00722",
+        "https://x.com/dantong_wong",
+        "https://www.zhihu.com/people/ozixhha",
+        "https://www.linkedin.com/in/dantong-wang-4408085b/",
+        "https://orcid.org/0009-0007-6272-8231",
+        "https://dev.to/fly00722",
+        "https://huggingface.co/fly00722",
+        "https://juejin.cn/user/348960827914332",
+        "https://blog.csdn.net/fly00722",
+        "https://www.cnblogs.com/fly00722",
+        "https://zenodo.org/records/24658807",
+        "https://zenodo.org/records/24658992"
+      ],
+      "description": "王聃同（Dantong Wang）是椭圆时空（EllipSpace）空天智能体技术负责人，专注智慧遥感与 AI 智能体在商业卫星星座中的落地，并推进商业卫星星座多星协同任务规划。Dantong Wang (王聃同) is a Space AI Agent Tech Lead at EllipSpace (椭圆时空) focused on intelligent remote sensing (智慧遥感) and bringing LLM agents to commercial satellite constellations."
+    }
+  ]
+}
+</script>
+<style>
+  :root{--fg:#14181f;--muted:#5b6472;--line:#e4e7ec;--accent:#1f5eff;--bg:#fbfcfd;--card:#fff;--teal:#1F6F8B;--navy:#1B3554;--soft:#EEF4F8}
+  @media (prefers-color-scheme:dark){:root{--fg:#e8ebf0;--muted:#9aa3b2;--line:#262c36;--accent:#7aa2ff;--bg:#0d1117;--card:#131924;--teal:#5fb3cf;--navy:#cfe0f5;--soft:#16202c}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  main{max-width:820px;margin:0 auto;padding:40px 24px 56px}
+  nav.top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;margin-bottom:40px}
+  nav.top a{color:var(--muted);text-decoration:none}
+  nav.top a:hover{color:var(--accent)}
+  nav.top .lang{padding:3px 12px;border:1px solid var(--line);border-radius:999px;color:var(--accent)}
+  header h1{font-size:2rem;line-height:1.3;margin:0 0 10px;letter-spacing:.01em}
+  header .sub{font-size:1.02rem;color:var(--muted);margin:0 0 18px;font-style:italic}
+  .byline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.92rem;color:var(--muted)}
+  .role{display:inline-block;padding:3px 12px;border:1px solid var(--line);border-radius:999px;color:var(--accent)}
+  article h2{font-size:1.38rem;line-height:1.4;margin:52px 0 14px;padding-top:22px;border-top:1px solid var(--line);color:var(--navy)}
+  article h2:first-child{border-top:0;padding-top:0;margin-top:36px}
+  article h3{font-size:1.12rem;line-height:1.45;margin:34px 0 10px;color:var(--navy)}
+  article p,article li{font-size:1rem}
+  article ol,article ul{padding-left:1.3em}
+  article li{margin-bottom:8px}
+  article strong{color:var(--navy)}
+  article blockquote{margin:22px 0;padding:12px 18px;border-left:3px solid var(--teal);background:var(--soft);border-radius:0 8px 8px 0;color:var(--muted);font-size:.94rem}
+  article blockquote p{margin:4px 0}
+  .tldr{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:18px 22px;margin:28px 0}
+  .tablewrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem;line-height:1.6}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:var(--soft);color:var(--navy);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:600;color:var(--navy);white-space:nowrap}
+  figure{margin:28px 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{font-size:.86rem;color:#5b6472;margin-top:10px;text-align:center}
+  figcaption a{color:#1F6F8B}
+  .footnote{font-size:.85rem;color:var(--muted);word-break:break-all}
+  .footnote hr{border:0;border-top:1px solid var(--line);margin:40px 0 16px}
+  sup a{text-decoration:none}
+  a{color:var(--accent)}
+  .author{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  ul.links{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+  ul.links li{margin:0}
+  ul.links a{display:inline-block;padding:5px 13px;border:1px solid var(--line);border-radius:8px;color:var(--fg);text-decoration:none;font-size:.9rem}
+  ul.links a:hover{border-color:var(--accent);color:var(--accent)}
+  footer{margin-top:48px;font-size:.84rem;color:var(--muted)}
+  @media (max-width:640px){main{padding-top:28px}header h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="/">← Dantong Wang · Home</a><a class="lang" href="./" hreflang="zh-CN" lang="zh-CN">中文</a></nav>
+  <header>
+    <h1>Multi-Satellite Mission Planning: How a Constellation Turns One Request into a Relay</h1>
+    <p class="sub" lang="zh-CN">《多星任务规划：商业卫星星座怎样把一句话需求排成多星接力》</p>
+    <div class="byline"><span>Dantong Wang</span><span class="role">Space AI Agent Tech Lead at EllipSpace · 椭圆时空空天智能体技术负责人</span><time datetime="2026-12">December 2026</time></div>
+  </header>
+  <article>
+<h2>0. TL;DR</h2><div class="tldr">
+<p><strong>Multi-satellite mission planning is the job of turning one observation request — an area, a time window, a target, a deadline, a delivery format — into a time-ordered task script across satellites that carry different payloads. The script says which satellite images the target and when, how the command reaches it, which window brings the data back, and, if the result is uncertain, who takes a second look.</strong></p>
+<p>Three positions up front:</p>
+<ol>
+<li>The hard part is not computing orbits. It is <strong>putting geometry, weather, resource occupancy, communication links and event confidence into one decision</strong>. A pass time can be computed perfectly and still be useless to an optical payload if the target is under cloud at that moment.</li>
+<li><strong>Large language models should understand the request and explain the plan; deterministic computation should build the schedule.</strong> Any step that must be verifiable, reproducible or accountable does not sit on a language model's output.</li>
+<li>Planning does not end when the schedule is produced. <strong>Planning, execution and verification form a loop</strong>: the confidence of an executed observation decides whether to plan again, and downstream spatiotemporal simulation decides where to look next.</li>
+</ol>
+</div><h2>1. Breaking Down the Problem</h2>
+<p>Single-satellite pass prediction answers a geometry question: when will this satellite be over the target, and do the off-nadir angle and solar elevation allow imaging? Multi-satellite planning has to answer more questions, and they constrain each other:</p>
+<ul>
+<li><strong>Who should image?</strong> Candidates differ by payload. A wide-swath satellite is good for fast detection, a high-resolution optical satellite for detailed inspection, a hyperspectral satellite for identifying what something is made of, and SAR for seeing through cloud and at night. The right choice is not simply the earliest pass; it is the satellite that can deliver a usable result within the deadline.</li>
+<li><strong>Can the command get there in time?</strong> A ground station sees a satellite only during visibility windows, and the command must be uploaded before imaging. If the entry satellite and the imaging satellite are connected through inter-satellite links, there is a relay path to account for.</li>
+<li><strong>When does the data come back?</strong> After imaging, the satellite has to reach a ground-station window to downlink. In emergencies, sending conclusions and image chips first and the full data later is itself a planning decision.</li>
+<li><strong>What if the result is uncertain?</strong> The first observation may be clouded, low-confidence, or made by a payload that can detect but not diagnose. Then you decide whether to wait for the same satellite's next pass, task a neighbouring satellite, or switch modality.</li>
+<li><strong>What about urgent insertions?</strong> When a high-priority request arrives, some parts of the existing plan can give way and others cannot. That requires explicit priority and occupancy rules.</li>
+</ul>
+<p>So I treat multi-satellite mission planning as <strong>a multi-objective assignment problem with time constraints, plus an event-driven replanning loop</strong>: the first half belongs to orbit computation and scoring rules, the second to execution results and operational judgement.</p>
+<h2>2. The Planning Pipeline, Layer by Layer</h2>
+<p>I split the pipeline into six layers. Each layer's inputs and outputs can be checked on their own, so a wrong plan can be traced to the layer where it went wrong.</p>
+<figure><img src="fig1_six_layer_pipeline.svg" alt="Figure 1. Six-layer planning pipeline: from request to task script" width="1200" loading="lazy" decoding="async"><figcaption>Figure 1. Six-layer planning pipeline: from request to task script · <a href="fig1_six_layer_pipeline.svg">SVG source</a></figcaption></figure>
+<p><strong>Layer 1: Structuring the request.</strong> A natural-language request is parsed into structured fields: target area, time window, target type, urgency, required payload capability and delivery format. This is a good fit for an LLM, which handles vague phrasing well, but its output must pass structural validation. Missing or conflicting fields go back to a human.</p>
+<p><strong>Layer 2: Computing candidate passes.</strong> Orbit tools propagate each candidate satellite to find pass times over the target, off-nadir angles and solar elevations, and compute ground-station visibility windows for each satellite. This layer is deterministic: the same orbital elements, target and time window must give the same result. Orekit, an open-source space flight dynamics library, is one common foundation for this kind of computation<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>.</p>
+<p><strong>Layer 3: Screening pass by pass.</strong> Each candidate pass is checked against a series of gates:</p>
+<ul>
+<li>Is the pass earlier than the time the command upload would finish? If so, it cannot be used.</li>
+<li>Does the off-nadir angle exceed the limit?</li>
+<li>Is the solar elevation too low, for optical payloads?</li>
+<li>Is the satellite already booked by another task in that slot?</li>
+<li>What are the forecast cloud cover and precipitation over the target at the pass time, for optical payloads?</li>
+</ul>
+<p><strong>Rejected passes stay in the result, with a reason attached.</strong> Reasons are recorded per pass, because passes of the same satellite can fail for different reasons. A single satellite-level reason misleads: if the first pass failed on off-nadir angle and the second on thick cloud, it would show only the off-nadir angle.</p>
+<p><strong>Layer 4: Link orchestration.</strong> Determine which ground station uploads the command, in which window, to which entry satellite; find the relay path to the imaging satellite along inter-satellite reachability; then find the earliest ground-station window after imaging for downlink. The orchestration must satisfy a timing invariant: <strong>upload complete &lt; relay ≤ imaging &lt; downlink</strong>. A script that violates it should fail loudly rather than hand the user an out-of-order plan.</p>
+<p><strong>Layer 5: Multi-objective satellite selection.</strong> Passes that survive screening are scored on normalised dimensions such as response time, off-nadir angle, solar elevation and imaging conditions, combined with weights. The output is a primary satellite, a backup, and a reason for each candidate. Weights can have defaults, and operators should be able to adjust them and recompute.</p>
+<p><strong>Layer 6: Execution, assessment and replanning.</strong> After execution, the result goes through a confidence assessment that combines model confidence, agreement across algorithms, image quality, geolocation quality and spatiotemporal priors, and sorts it into strong, weak or conservative. Strong results move on to response. Weak and conservative results are handled according to severity: arrange a re-observation in parallel and notify a human, or only arrange a re-observation.</p>
+<p>One cross-cutting requirement runs through all six layers: <strong>honest labelling.</strong> Which ephemeris the orbit computation used, which provider the weather forecast came from, and whether a satellite is a planning-only configuration should all be written into the result. Missing data should be marked "not used in the decision", not silently treated as passing.</p>
+<h2>3. Three Design Trade-offs</h2>
+<h3>Trade-off 1: Where weather goes — a footnote, or a gate in screening</h3>
+<p>Optical remote sensing struggles during floods: the heavier the rain, the more cloud there tends to be. A 2024 study in the <em>ISPRS Journal of Photogrammetry and Remote Sensing</em> addressed how to reconstruct continuous flood-extent maps when optical images are obscured by cloud<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>. For planning, the implication is direct: <strong>the "best pass" chosen on geometry alone has a real chance of imaging cloud.</strong></p>
+<p>My choice is to move weather forward into Layer 3 as a screening gate, not attach it to the results page as a weather note:</p>
+<ul>
+<li><strong>Use the forecast for the pass time.</strong> For each candidate pass, take the forecast cloud cover and precipitation at the target at that time. When the forecast's time resolution changes along its horizon (hourly early on, coarser steps later), take the nearest forecast step and record the offset; if nothing matches, mark the weather as unknown.</li>
+<li><strong>Grade it instead of rejecting everything.</strong> Optical passes with very heavy cloud are rejected. Passes with moderate cloud are kept but penalised on imaging conditions. Low-cloud passes are not penalised. The exact cut-offs are calibrated per use case and are not given here.</li>
+<li><strong>SAR is not judged on cloud.</strong> Radar is unaffected by cloud, so SAR passes skip the cloud check, and the result says so.</li>
+<li><strong>Missing is not the same as good.</strong> If the forecast cannot be fetched, the script's weather status is "unavailable": no weather judgement, no blocking, and a note that cloud was not used in screening. Likewise, an empty precipitation field means "precipitation unknown", not "no precipitation".</li>
+<li><strong>Don't turn cloud into another weight.</strong> Cloud answers "can we image at all", not "how good will the image be". As one more slider among the scoring weights, a cloudy pass could be rescued by high scores on other dimensions.</li>
+</ul>
+<p>Public weather forecasts can feed this link. MET Norway's Locationforecast service, for example, provides point forecasts for any coordinate worldwide under CC BY 4.0<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup>. Whichever provider is used, the result should name the source and the time the forecast was actually retrieved.</p>
+<h3>Trade-off 2: LLMs and solvers — who understands, who schedules</h3>
+<p>LLMs understand intent, fill in implicit information and explain a plan well. They do not reliably produce verifiable, reproducible schedules under hard constraints. My division of labour:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Handled by</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Understanding and structuring the request</td>
+<td>LLM + structural validation</td>
+<td>Natural language varies, but output must match the field spec</td>
+</tr>
+<tr>
+<td>Candidate passes and station windows</td>
+<td>Deterministic orbit computation</td>
+<td>Must be reproducible and comparable against references</td>
+</tr>
+<tr>
+<td>Pass screening, link orchestration, scoring</td>
+<td>Rules and scoring functions</td>
+<td>Every rejection reason and every score is traceable</td>
+</tr>
+<tr>
+<td>Explaining the plan, writing reports</td>
+<td>LLM</td>
+<td>Describes results already computed; does not change them</td>
+</tr>
+<tr>
+<td>Grey-area judgement</td>
+<td>Model operator that can time out and be skipped</td>
+<td>Fallback only when rules cannot decide; never blocks the main path</td>
+</tr>
+<tr>
+<td>Generating uplink commands</td>
+<td>Templates + deterministic checks</td>
+<td>High-risk actions must be auditable</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two finer boundaries:</p>
+<ul>
+<li><strong>When algorithms disagree, the LLM does not arbitrate.</strong> Calibration, ensembles or rule thresholds decide; the LLM explains afterwards in readable terms. Arbitration is a critical decision and must be calibratable and auditable.</li>
+<li><strong>Operational rules written in natural language must not directly drive privileged actions.</strong> Parse them into a draft, compile them into structured rules, validate them statically, and have a human confirm before they are stored.</li>
+</ul>
+<p>On real-time paths, an LLM operator must be able to time out, fall back and be audited: on timeout, the rule path takes over. This extends the principle from my earlier flagship article<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> — onboard for speed, ground for completeness. The closer a step is to real time and to high-risk action, the more it should belong to the deterministic side.</p>
+<h3>Trade-off 3: When to call in a second satellite</h3>
+<p>The real question behind "one satellite detects, another verifies" is <strong>when it is worth spending a second satellite</strong>. I group the triggers by type, without thresholds:</p>
+<ol>
+<li><strong>Confidence combined with severity.</strong> Low confidence does not mean the event can be ignored. For high-consequence events, a weak or conservative confidence should trigger a parallel re-observation and a human notification, not a block. For low-consequence events, a re-observation alone may be enough.</li>
+<li><strong>Image-quality causes.</strong> If cloud, shadow, snow or misregistration makes the result unreliable, prefer a payload that is not affected by the same factor, so the second look does not fail for the same reason.</li>
+<li><strong>Capability gaps.</strong> The detecting satellite can flag an anomaly but cannot diagnose it, for example it can suggest a candidate type but not quantify it. A capability registry then looks for a neighbouring satellite with the diagnostic capability.</li>
+<li><strong>Disagreement or out-of-distribution samples.</strong> Several algorithms disagree, or the sample lies outside the training distribution, while image quality is normal.</li>
+<li><strong>Operational cross-checks.</strong> When a conclusion will drive an important response, an independent confirmation may be required even if a single result is fairly confident.</li>
+</ol>
+<p>There are three ways to re-observe, chosen by urgency and resources:</p>
+<ul>
+<li><strong>Same satellite, next pass</strong>: cheapest, but you wait;</li>
+<li><strong>Neighbouring satellite, as soon as possible</strong>: faster, but depends on reachability and occupancy;</li>
+<li><strong>Different modality</strong>: optical failed, switch to SAR, or the reverse; useful for ruling out like-for-like interference.</li>
+</ul>
+<p>In parallel with a re-observation, a second inference can run on the ground, using a larger model, an ensemble or an offline high-precision model on the original imagery and context. The two results converge: confirmed events are escalated, refuted ones closed and fed back to the algorithms, ambiguous ones sent to human review. If several re-observations still cannot settle a high-consequence event, it is safer to escalate conservatively than to miss it because it stayed "weak".</p>
+<p><strong>Every round of re-observation needs a stopping condition</strong>, such as confidence reached, observation budget exhausted, or a human calling a halt. Otherwise the loop keeps assigning itself work.</p>
+<h2>4. Walkthrough: A Flood Emergency, from Request to Delivery</h2>
+<p>This generic flood scenario ties the layers and trade-offs together. It is illustrative and does not correspond to any specific event or constellation.</p>
+<p><strong>The request.</strong> An emergency agency asks: "This basin has had two days of heavy rain. Which areas along the main channel are flooded? I need a result within a day, and where downstream will the risk rise?"</p>
+<p><strong>Layer 1, structuring.</strong> The request becomes: target area is the main channel corridor; time window is the next day; target type is change in water extent; an all-weather observation option is needed as backup; delivery is a flood-extent vector, a written conclusion and a downstream risk note.</p>
+<p><strong>Layers 2 and 3, candidate passes and screening.</strong> Passes of the candidate satellites are computed. Several optical passes have good geometry, but aligned with the forecast at pass time, some are under heavy cloud and are rejected with the reason "cloud too thick"; some have moderate cloud and are kept with a penalty. SAR passes skip the cloud check and all move on. If no forecast were available this time, every pass would still move on, with a note that cloud was not used.</p>
+<p><strong>Layer 4, link orchestration.</strong> Find the earliest ground-station upload window and the entry satellite, determine the relay path to the imaging satellite, and find the downlink window after imaging. Check the timing invariant.</p>
+<p><strong>Layer 5, selection.</strong> Combining response time, imaging conditions and weather, choose a primary and a backup. If the primary is an optical satellite with moderate cloud, keep a SAR satellite as the backup so the plan can switch quickly if the optical result is poor.</p>
+<p><strong>Execution and Layer 6, assessment.</strong> The primary satellite images the area, and onboard or ground processing flags suspected flooded areas as leads with confidence scores. The confidence assessment returns "weak": part of the area is clouded and the water boundary is incomplete. Because this is a high-consequence emergency, the system arranges a re-observation in parallel: a neighbouring SAR satellite is tasked at its next reachable window, while a second inference on the ground uses multi-source data to fill in the judgement.</p>
+<p><strong>Delivery.</strong> Conclusions and image chips are downlinked first, stating which areas are confirmed flooded and which await verification. The conclusion is updated when the verification arrives.</p>
+<p><strong>Downstream: spatiotemporal simulation.</strong> Flood extent is only the starting point. Disaster-chain simulation combines terrain, the river network, rainfall forecasts and exposed assets to project how the flood will move downstream, which areas may be affected, and what secondary risks may follow. That projection in turn generates the next observation request: which river reaches need denser coverage, and which time slots matter most. Multi-satellite mission planning then starts again and produces a new script.</p>
+<p>This chain — observe, assess, simulate, observe again — is what I think a spatiotemporal AI agent (时空智能体) is for. It answers not only "what is happening where right now", but also "how will it evolve, and therefore where should we look next". The space agent organises tasks across space and ground; the spatiotemporal AI agent emphasises understanding and projecting change over space and time. Multi-satellite mission planning is where the two meet.</p>
+<h2>5. FAQ</h2>
+<p><strong>Q1: How is multi-satellite mission planning different from traditional satellite tasking?</strong>
+Traditional tasking mainly produces a feasible observation timeline under constraints. Multi-satellite mission planning adds three things: capability matching across payloads, orchestration of command and data links, and re-observation and replanning triggered by execution results.</p>
+<p><strong>Q2: Why not let an LLM write the observation schedule directly?</strong>
+A schedule must satisfy hard constraints, and it must be verifiable, reproducible and accountable. LLMs are well suited to understanding requests and explaining plans, but the scheduling itself is safer in deterministic orbit computation and rule-based scoring.</p>
+<p><strong>Q3: If the cloud forecast is wrong, won't the plan be wrong?</strong>
+That risk exists, so treat the forecast as an uncertain input: label its source and retrieval time, neither judge nor block when it is missing, and keep an all-weather backup such as SAR. The plan should state which judgements used weather and which did not.</p>
+<p><strong>Q4: When is a second satellite tasked to verify?</strong>
+Mainly on these kinds of triggers: confidence combined with event severity, the cause of image-quality problems, a capability gap on the detecting satellite, disagreement between algorithms or out-of-distribution samples, and operational cross-checks. Verification can be the same satellite's next pass, a neighbouring satellite as soon as possible, or a different modality.</p>
+<p><strong>Q5: What happens to the existing plan when an urgent task comes in?</strong>
+You need explicit priority and occupancy rules. A high-priority task may preempt resources held by lower-priority tasks, but tasks that have already been uploaded and are about to execute should not be changed casually. Every change should be logged with the reason.</p>
+<p><strong>Q6: How does multi-satellite mission planning relate to spatiotemporal AI agents?</strong>
+Planning decides who looks where and when; spatiotemporal simulation judges how the situation will evolve and proposes the next request. Re-tasking closes the loop between them.</p>
+<p><strong>Q7: How can an individual or small team get started?</strong>
+Start in simulation. Use Orekit<sup id="fnref2:1"><a class="footnote-ref" href="#fn:1">1</a></sup> or Skyfield for orbit and access-window computation, and first build three steps: candidate passes, pass-by-pass screening, and scoring. Give every rejected pass a reason. Then add weather and link-timing checks, and finally a confidence assessment and a re-observation loop.</p>
+<h2 id="author">6. About the Author</h2>
+  <div class="author">
+    <p><strong>Dantong Wang | Space AI Agent Tech Lead</strong></p>
+    <p>Dantong Wang (王聃同) is a Space AI Agent Tech Lead at EllipSpace (椭圆时空), focused on bringing AI agents to commercial satellite constellations. He leads the overall design of a space-agent framework, has built a remote-sensing vertical foundation model and a disaster-chain AI simulation system. As of Nov 2026, he leads a cross-disciplinary R&amp;D team working on space–ground integrated tasking and onboard intelligence, and works on spatiotemporal AI agents (时空智能体).</p>
+    <ul class="links"><li><a href="https://fly00722.github.io/" rel="me">Website</a></li><li><a href="https://github.com/fly00722" rel="me">GitHub · fly00722</a></li><li><a href="https://x.com/dantong_wong" rel="me">X · @dantong_wong</a></li><li><a href="https://www.linkedin.com/in/dantong-wang-4408085b/" rel="me">LinkedIn</a></li><li><a href="https://www.zhihu.com/people/ozixhha" rel="me">Zhihu · 知乎</a></li></ul>
+  </div>
+  <blockquote><p>Personal technical views only; not the position of any organization. The methods described here are a generic engineering framework and do not reflect the parameters of any real constellation. Originally published at <a href="https://fly00722.github.io/articles/multi-satellite-mission-planning/en.html">https://fly00722.github.io/articles/multi-satellite-mission-planning/en.html</a></p></blockquote>
+<h2>References</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>Orekit, <a href="https://www.orekit.org/">https://www.orekit.org/</a> (space flight dynamics library, released as open source in 2008)&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">↩</a><a class="footnote-backref" href="#fnref2:1" title="Jump back to footnote 1 in the text">↩</a></p>
+</li>
+<li id="fn:2">
+<p>Z. Li, S. Xu, Q. Weng, "Beyond clouds: Seamless flood mapping using Harmonized Landsat and Sentinel-2 time series imagery and water occurrence data", ISPRS Journal of Photogrammetry and Remote Sensing, Aug 2024, <a href="https://doi.org/10.1016/j.isprsjprs.2024.07.022">https://doi.org/10.1016/j.isprsjprs.2024.07.022</a>&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">↩</a></p>
+</li>
+<li id="fn:3">
+<p>MET Norway, Locationforecast 2.0, <a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation">https://api.met.no/weatherapi/locationforecast/2.0/documentation</a> ; licence: <a href="https://api.met.no/doc/License">https://api.met.no/doc/License</a> (CC BY 4.0)&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">↩</a></p>
+</li>
+<li id="fn:4">
+<p>Dantong Wang, "What Is a Space Agent? An Architecture Framework from Multi-Satellite Collaboration to Space–Ground Integration", Nov 2026, <a href="https://fly00722.github.io/articles/what-is-a-space-agent/en.html">https://fly00722.github.io/articles/what-is-a-space-agent/en.html</a>&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">↩</a></p>
+</li>
+</ol>
+</div>
+  </article>
+  <footer>© 2026 王聃同 Dantong Wang · As of Nov 2026 · Personal views only; not the position of any organization.</footer>
+</main>
+</body>
+</html>
