@@ -39,7 +39,7 @@
       "description": "A space agent is an intelligent system that uses a large language model as its planning and reasoning core, treats satellite capability profiles as its toolset, and is deployed in layers across orbit and ground. It turns a natural-language request into executable observation and processing tasks, and owns the result until the loop is closed.",
       "inLanguage": "en",
       "datePublished": "2026-11-29",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-12-21",
       "author": {
         "@id": "https://fly00722.github.io/#person"
       },
@@ -385,6 +385,8 @@ Through three cross-cutting concerns: an action whitelist with deterministic val
 It complements them rather than replacing them. The classical planner is the solver the agent calls in L2 to produce feasible plans under hard constraints. The space agent handles intent, plan comparison, loop closure and re-tasking.</p>
 <p><strong>Q5: How can an individual or small team get started?</strong>
 Start in simulation. Use Skyfield<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup> or Orekit<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> for orbit propagation and access windows, public orbital elements from CelesTrak<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup>, and GMAT<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup> or Basilisk<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup> for mission and attitude simulation. Define a minimal capability profile and one "discover → verify" loop first, then add an LLM for intent parsing.</p>
+<h2>Further reading</h2>
+<p>How multi-satellite collaboration becomes a schedule: <a href="/articles/multi-satellite-mission-planning/en.html"><em>Multi-Satellite Mission Planning: How a Constellation Turns One Request into a Relay</em></a> (December 2026).</p>
 <h2 id="author">10. About the Author</h2>
   <div class="author">
     <p><strong>Dantong Wang | Space AI Agent Tech Lead at EllipSpace (椭圆时空)</strong></p>

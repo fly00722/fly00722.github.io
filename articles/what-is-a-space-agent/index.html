@@ -39,7 +39,7 @@
       "description": "太空智能体（Space Agent）是一个以大模型为规划与推理中枢、以卫星能力档案为工具集、在星上与地面分层部署的智能系统。它能把一句自然语言需求转成可执行的观测与处理任务，并对结果负责到闭环。",
       "inLanguage": "zh-CN",
       "datePublished": "2026-11-29",
-      "dateModified": "2026-11-29",
+      "dateModified": "2026-12-21",
       "author": {
         "@id": "https://fly00722.github.io/#person"
       },
@@ -385,6 +385,8 @@
 互补而不是替代。传统规划系统是它在 L2 调用的求解器，负责在硬约束下排出可行方案；太空智能体负责意图理解、方案比选、结果闭环和再任务。</p>
 <p><strong>Q5：个人或小团队怎么上手？</strong>
 从仿真开始：用 Skyfield<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup> 或 Orekit<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> 做轨道与访问窗口计算，从 CelesTrak<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup> 获取公开轨道根数，用 GMAT<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup> 或 Basilisk<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup> 做任务与姿态仿真。先定义一份最小能力档案和一个“发现 → 复核”闭环，再接大模型做意图解析。</p>
+<h2>延伸阅读</h2>
+<p>多星协同如何落到排程：<a href="/articles/multi-satellite-mission-planning/">《多星任务规划：商业卫星星座怎样把一句话需求排成多星接力》</a>（2026 年 12 月）。</p>
 <h2 id="author">10. 作者卡片</h2>
   <div class="author">
     <p><strong>王聃同｜椭圆时空（EllipSpace）空天智能体技术负责人</strong></p>

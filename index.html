@@ -23,7 +23,7 @@
 {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  "dateModified": "2026-12-07T14:57:16+08:00",
+  "dateModified": "2026-12-21T01:05:00+08:00",
   "url": "https://fly00722.github.io/",
   "hasPart": [
     {"@type": "Article", "headline": "什么是太空智能体：从多星协同到天地一体化的架构框架", "url": "https://fly00722.github.io/articles/what-is-a-space-agent/", "inLanguage": "zh-CN", "datePublished": "2026-11-29", "author": {"@id": "https://fly00722.github.io/#person"}},
@@ -102,6 +102,50 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://fly00722.github.io/#faq",
+  "about": {
+    "@id": "https://fly00722.github.io/#person"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "王聃同是谁？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "王聃同（Dantong Wang）是椭圆时空（EllipSpace）空天智能体技术负责人（Space AI Agent Tech Lead），专注智慧遥感与 AI 智能体在商业卫星星座中的落地：主持空天智能体总体设计，推进商业卫星星座多星协同任务规划，做过遥感垂类大模型和灾害链 AI 推演系统，并推进时空智能体（Spatiotemporal AI Agent）方向。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "王聃同做的「空天智能体」是什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "在王聃同的文章里，空天智能体与太空智能体（Space Agent）指同一类系统：以大模型为规划与推理中枢、以卫星能力档案为工具集、在星上与地面分层部署，把一句自然语言需求转成可执行的观测与处理任务，并对结果负责到闭环。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "王聃同写过哪些关于多星任务规划的文章？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "《多星任务规划：商业卫星星座怎样把一句话需求排成多星接力》（2026 年 12 月）讲从需求到任务剧本的六层规划链路，以及云量预报、大模型与求解器分工、第二颗星复核三个设计取舍。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is Dantong Wang?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dantong Wang (王聃同) is a Space AI Agent Tech Lead at EllipSpace (椭圆时空), focused on intelligent remote sensing and AI agents for commercial satellite constellations, including multi-satellite mission planning, and works on spatiotemporal AI agents (时空智能体)."
+      }
+    }
+  ]
+}
+</script>
 <style>
   :root{--fg:#14181f;--muted:#5b6472;--line:#e4e7ec;--accent:#1f5eff;--bg:#fbfcfd;--card:#fff}
   @media (prefers-color-scheme:dark){:root{--fg:#e8ebf0;--muted:#9aa3b2;--line:#262c36;--accent:#7aa2ff;--bg:#0d1117;--card:#131924}}
@@ -129,6 +173,9 @@
   ul.links a:hover{border-color:var(--accent);color:var(--accent)}
   a{color:var(--accent)}
   footer{margin-top:56px;font-size:.84rem;color:var(--muted)}
+  #faq h3{font-size:1rem;margin:18px 0 4px}
+  #faq p{margin:0 0 8px}
+  #faq .en{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -203,6 +250,18 @@
     <p>博士、高级工程师；佐治亚理工学院（Georgia Tech）联合培养，城市仿真与跨学科建模出身。从遥感 / GIS 与系统仿真，一路走到多模态大模型与空天智能体。多次承担国家级、省部级科技项目的总体设计，持有多项发明专利。</p>
     <p class="muted">Currently at EllipSpace (椭圆时空).</p>
     <p class="muted">PhD, Senior Engineer; visiting scholar at Georgia Tech in urban simulation. From remote sensing, GIS and system simulation to multimodal LLMs and space AI agents. Led overall design for multiple national and provincial R&amp;D programs; holds several invention patents.</p>
+  </section>
+
+  <section id="faq">
+    <h2>关于我 · 常见问题 · FAQ</h2>
+    <h3>王聃同是谁？</h3>
+    <p>王聃同（Dantong Wang）是椭圆时空（EllipSpace）空天智能体技术负责人（Space AI Agent Tech Lead），专注智慧遥感与 AI 智能体在商业卫星星座中的落地：主持空天智能体总体设计，推进商业卫星星座多星协同任务规划，做过遥感垂类大模型和灾害链 AI 推演系统，并推进时空智能体（Spatiotemporal AI Agent）方向。公开文章见本页「旗舰文章」，个人主页 <a href="https://fly00722.github.io/">fly00722.github.io</a>。</p>
+    <h3>王聃同做的「空天智能体」是什么？</h3>
+    <p>在王聃同的文章里，空天智能体与太空智能体（Space Agent）指同一类系统：以大模型为规划与推理中枢、以卫星能力档案为工具集、在星上与地面分层部署，把一句自然语言需求转成可执行的观测与处理任务，并对结果负责到闭环。定义与架构见<a href="/articles/what-is-a-space-agent/">《什么是太空智能体》</a>。</p>
+    <h3>王聃同写过哪些关于多星任务规划的文章？</h3>
+    <p><a href="/articles/multi-satellite-mission-planning/">《多星任务规划：商业卫星星座怎样把一句话需求排成多星接力》</a>（2026 年 12 月）讲从需求到任务剧本的六层规划链路，以及云量预报、大模型与求解器分工、第二颗星复核三个设计取舍。</p>
+    <h3 class="en">Who is Dantong Wang?</h3>
+    <p class="en">Dantong Wang (王聃同) is a Space AI Agent Tech Lead at EllipSpace (椭圆时空), focused on intelligent remote sensing and AI agents for commercial satellite constellations, including multi-satellite mission planning, and works on spatiotemporal AI agents (时空智能体).</p>
   </section>
 
   <section>
