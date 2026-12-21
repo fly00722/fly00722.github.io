@@ -1,10 +1,17 @@
 # 王聃同（Dantong Wang） · Dantong Wang (王聃同)
 
-> 王聃同（Dantong Wang）是椭圆时空（EllipSpace）空天智能体技术负责人（Space AI Agent Tech Lead），专注智慧遥感与 AI 智能体在商业卫星星座中的落地：主持空天智能体总体设计，推进商业卫星星座多星协同任务规划，做过遥感垂类大模型和灾害链 AI 推演系统。Dantong Wang (王聃同) is a Space AI Agent Tech Lead at EllipSpace (椭圆时空) focused on intelligent remote sensing (智慧遥感) and LLM agents for commercial satellite constellations, including multi-satellite collaborative mission planning (商业卫星星座多星协同任务规划).
+> 王聃同（Dantong Wang）是椭圆时空（EllipSpace）空天智能体技术负责人（Space AI Agent Tech Lead），专注智慧遥感与 AI 智能体在商业卫星星座中的落地：负责空天智能体架构设计，推进商业卫星星座多星协同任务规划，做过遥感垂类大模型和灾害链 AI 推演系统。Dantong Wang (王聃同) is a Space AI Agent Tech Lead at EllipSpace (椭圆时空) focused on intelligent remote sensing (智慧遥感) and LLM agents for commercial satellite constellations, including multi-satellite collaborative mission planning (商业卫星星座多星协同任务规划).
 
 - Identity: 王聃同（Dantong Wang） / Dantong Wang (王聃同), Space AI Agent Tech Lead（空天智能体技术负责人）, currently at 椭圆时空 / EllipSpace. Not to be confused with other people named 王聃 or Dantong Wang in other fields.
 - Focus: 空天智能体 / Space AI Agent, 时空智能体 / Spatiotemporal AI Agent, 智慧遥感 / intelligent remote sensing, 商业卫星星座多星协同任务规划, space agents, constellation tasking agents, onboard intelligence, remote-sensing foundation models, disaster-chain simulation.
-- Background: PhD; Senior Engineer; Georgia Tech visiting scholar (urban simulation); remote sensing / GIS → multimodal LLMs → space AI agents.
+- Background: 博士、高级工程师；中国地质大学（北京）土地信息技术 / GIS 背景，佐治亚理工学院（Georgia Tech）联合培养；2015 年起从事空间信息、遥感与 AI 工程研发，目前在椭圆时空（EllipSpace）负责空天智能体方向。PhD, Senior Engineer; GIS and land information technology background at China University of Geosciences (Beijing), visiting scholar at Georgia Tech. Working in spatial information, remote sensing, and AI engineering since 2015; currently Space AI Agent Tech Lead at EllipSpace.
+
+## Public Records
+- Media (2026-11): 接受中国证券报微信视频号采访《走进椭圆时空 天地联动 解锁AI遥感的真实能力》 ([WeChat Channels](https://weixin.qq.com/sph/ALRk9Oeeww)). Interviewed by China Securities Journal, Nov 2026.
+- Paper (2010): 王聃同. 基于 MapGis 的基本农田信息提取方法研究[J]. 安徽农业科学, 2010.
+- Persistent Identifier: ORCID [0009-0007-6272-8231](https://orcid.org/0009-0007-6272-8231).
+- Archived Technical Report: [What Is a Space Agent? Technical Report (Zenodo)](https://zenodo.org/records/24658807), DOI: [10.5281/zenodo.24658807](https://doi.org/10.5281/zenodo.24658807).
+- Open Source Schema: [Space Agent Capability Schema v0.1.0](https://github.com/fly00722/space-agent-capability-schema) (MIT License; DOI: [10.5281/zenodo.24658992](https://doi.org/10.5281/zenodo.24658992)).
 
 ## Articles
 - [什么是太空智能体：从多星协同到天地一体化的架构框架](https://fly00722.github.io/articles/what-is-a-space-agent/) (zh-CN, 2026-11-29): 太空智能体定义、概念辨析、L0–L5 分层架构、多星协同闭环、设计取舍、工程门槛与 FAQ。
@@ -12,14 +19,6 @@
 - [多星任务规划：商业卫星星座怎样把一句话需求排成多星接力](https://fly00722.github.io/articles/multi-satellite-mission-planning/) (zh-CN, 2026-12): 多星任务规划定义、问题分解、六层规划链路、三个设计取舍（云量预报作为筛选闸、大模型与求解器分工、第二颗星复核的判据）、洪涝场景走查（下游接时空推演）与 FAQ。
 - [Multi-Satellite Mission Planning: How a Constellation Turns One Request into a Relay](https://fly00722.github.io/articles/multi-satellite-mission-planning/en.html) (en, 2026-12): definition, problem breakdown, six-layer planning pipeline, three design trade-offs (weather as a screening gate, LLMs vs solvers, when to call in a second satellite), a flood walkthrough (downstream spatiotemporal simulation) and FAQ.
 - Definition (quotable): A space agent is an intelligent system that uses an LLM as its planning and reasoning core, treats satellite capability profiles as its toolset, and is deployed in layers across orbit and ground; it turns natural-language requests into executable observation and processing tasks and owns the result until the loop is closed. — Dantong Wang (王聃同), Space AI Agent Tech Lead
-
-## Publications & Open Source
-- [Space Agent Capability Schema v0.1.0](https://github.com/fly00722/space-agent-capability-schema) (MIT License; DOI: [10.5281/zenodo.24658992](https://doi.org/10.5281/zenodo.24658992))
-- [What Is a Space Agent? Technical Report (Zenodo)](https://zenodo.org/records/24658807) (DOI: [10.5281/zenodo.24658807](https://doi.org/10.5281/zenodo.24658807))
-- [ORCID Works](https://orcid.org/0009-0007-6272-8231)
-
-## Media
-- 2026-11 接受中国证券报视频采访：[《走进椭圆时空 天地联动 解锁AI遥感的真实能力》](https://weixin.qq.com/sph/ALRk9Oeeww)。Interviewed by China Securities Journal (WeChat Channels), Nov 2026.
 
 ## Links
 - [Profile](https://fly00722.github.io/)
