@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d" font-family="Inter, 'Helvetica Neue', Arial, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+<title id="t">时空智能体：四层能力阶梯 Spatiotemporal AI Agent: Four Capability Layers</title>
+<desc id="d">Four capability layers: perception, spatiotemporal understanding, reasoning and projection, action and task loop, with a feedback loop from action back to observation.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F6F8B"/></marker></defs>
+<rect width="1200" height="630" fill="#FFFFFF"/>
+<text x="50" y="62" font-size="32" fill="#1B3554" font-weight="700">时空智能体的四层能力：从识别到闭环</text>
+<text x="50" y="98" font-size="18" fill="#5B6472">Four Capability Layers of a Spatiotemporal AI Agent: From Recognition to a Closed Loop</text>
+<rect x="50" y="116" width="1100" height="3" fill="#1F6F8B"/>
+<rect x="50" y="150" width="250" height="250" rx="14" fill="#EEF4F8" stroke="#1F6F8B" stroke-width="1.5"/>
+<circle cx="80" cy="180" r="17" fill="#1F6F8B"/>
+<text x="80" y="186" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="106" y="186" font-size="15" fill="#5B6472">第 1 层 · Layer 1</text>
+<text x="175.0" y="242" font-size="28" fill="#1B3554" font-weight="700" text-anchor="middle">感知识别</text>
+<text x="175.0" y="270" font-size="15" fill="#1F6F8B" font-weight="600" text-anchor="middle">Perception</text>
+<text x="175.0" y="312" font-size="18" fill="#1B3554" text-anchor="middle">单景影像里</text>
+<text x="175.0" y="338" font-size="18" fill="#1B3554" text-anchor="middle">有什么</text>
+<text x="175.0" y="364" font-size="13" fill="#5B6472" text-anchor="middle">What is in</text>
+<text x="175.0" y="382" font-size="13" fill="#5B6472" text-anchor="middle">one image</text>
+<path d="M306,275.0 L332,275.0" stroke="#1F6F8B" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<rect x="340" y="150" width="250" height="250" rx="14" fill="#EEF4F8" stroke="#1F6F8B" stroke-width="1.5"/>
+<circle cx="370" cy="180" r="17" fill="#1F6F8B"/>
+<text x="370" y="186" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="396" y="186" font-size="15" fill="#5B6472">第 2 层 · Layer 2</text>
+<text x="465.0" y="242" font-size="28" fill="#1B3554" font-weight="700" text-anchor="middle">时空理解</text>
+<text x="465.0" y="270" font-size="15" fill="#1F6F8B" font-weight="600" text-anchor="middle">Spatiotemporal understanding</text>
+<text x="465.0" y="312" font-size="18" fill="#1B3554" text-anchor="middle">同一地点</text>
+<text x="465.0" y="338" font-size="18" fill="#1B3554" text-anchor="middle">如何随时间变化</text>
+<text x="465.0" y="364" font-size="13" fill="#5B6472" text-anchor="middle">How one place</text>
+<text x="465.0" y="382" font-size="13" fill="#5B6472" text-anchor="middle">changes over time</text>
+<path d="M596,275.0 L622,275.0" stroke="#1F6F8B" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<rect x="630" y="150" width="250" height="250" rx="14" fill="#EEF4F8" stroke="#1F6F8B" stroke-width="1.5"/>
+<circle cx="660" cy="180" r="17" fill="#1F6F8B"/>
+<text x="660" y="186" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="686" y="186" font-size="15" fill="#5B6472">第 3 层 · Layer 3</text>
+<text x="755.0" y="242" font-size="28" fill="#1B3554" font-weight="700" text-anchor="middle">推理推演</text>
+<text x="755.0" y="270" font-size="15" fill="#1F6F8B" font-weight="600" text-anchor="middle">Reasoning &amp; projection</text>
+<text x="755.0" y="312" font-size="18" fill="#1B3554" text-anchor="middle">接下来</text>
+<text x="755.0" y="338" font-size="18" fill="#1B3554" text-anchor="middle">会怎样演变</text>
+<text x="755.0" y="364" font-size="13" fill="#5B6472" text-anchor="middle">What happens</text>
+<text x="755.0" y="382" font-size="13" fill="#5B6472" text-anchor="middle">next</text>
+<path d="M886,275.0 L912,275.0" stroke="#1F6F8B" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<rect x="920" y="150" width="250" height="250" rx="14" fill="#EEF4F8" stroke="#1F6F8B" stroke-width="1.5"/>
+<circle cx="950" cy="180" r="17" fill="#1F6F8B"/>
+<text x="950" y="186" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="976" y="186" font-size="15" fill="#5B6472">第 4 层 · Layer 4</text>
+<text x="1045.0" y="242" font-size="28" fill="#1B3554" font-weight="700" text-anchor="middle">行动与任务闭环</text>
+<text x="1045.0" y="270" font-size="15" fill="#1F6F8B" font-weight="600" text-anchor="middle">Action &amp; task loop</text>
+<text x="1045.0" y="312" font-size="18" fill="#1B3554" text-anchor="middle">下一步</text>
+<text x="1045.0" y="338" font-size="18" fill="#1B3554" text-anchor="middle">该看哪里、做什么</text>
+<text x="1045.0" y="364" font-size="13" fill="#5B6472" text-anchor="middle">Where to look</text>
+<text x="1045.0" y="382" font-size="13" fill="#5B6472" text-anchor="middle">and what to do next</text>
+<path d="M1045.0,406 L1045.0,470 L175.0,470 L175.0,410" stroke="#1F6F8B" stroke-width="3" stroke-dasharray="8 6" fill="none" marker-end="url(#ah)"/>
+<rect x="360.0" y="452" width="500" height="36" rx="8" fill="#FFFFFF"/>
+<text x="610.0" y="477" font-size="17" fill="#1B3554" text-anchor="middle">推演结果生成下一轮观测需求 · Projection generates the next observation request</text>
+</svg>

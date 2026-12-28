@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spatiotemporal AI Agents: From Remote-Sensing Recognition to Disaster-Chain Projection | Dantong Wang, Space AI Agent Tech Lead</title>
+<meta name="description" content="A spatiotemporal AI agent (时空智能体) takes observations tagged with location and time as its main input, and autonomously perceives, understands, reasons and proposes actions around one question: what happened at a given place over a given period, how it is changing, and how it may evolve next. In a space setting, its proposed actions usually become the next observation request, closing a loop of observe → recognize → project → observe again.">
+<meta name="author" content="王聃同 Dantong Wang">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://fly00722.github.io/articles/spatiotemporal-agent/en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://fly00722.github.io/articles/spatiotemporal-agent/">
+<link rel="alternate" hreflang="en" href="https://fly00722.github.io/articles/spatiotemporal-agent/en.html">
+<link rel="alternate" hreflang="x-default" href="https://fly00722.github.io/articles/spatiotemporal-agent/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Spatiotemporal AI Agents: From Remote-Sensing Recognition to Disaster-Chain Projection">
+<meta property="og:description" content="A spatiotemporal AI agent (时空智能体) takes observations tagged with location and time as its main input, and autonomously perceives, understands, reasons and proposes actions around one question: what happened at a given place over a given period, how it is changing, and how it may evolve next. In a space setting, its proposed actions usually become the next observation request, closing a loop of observe → recognize → project → observe again.">
+<meta property="og:url" content="https://fly00722.github.io/articles/spatiotemporal-agent/en.html">
+<meta property="og:image" content="https://fly00722.github.io/articles/spatiotemporal-agent/fig1_capability_layers.png">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-28T00:00:00+08:00">
+<meta property="article:author" content="https://fly00722.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@dantong_wong">
+<meta name="twitter:creator" content="@dantong_wong">
+<meta name="twitter:title" content="Spatiotemporal AI Agents: From Remote-Sensing Recognition to Disaster-Chain Projection">
+<meta name="twitter:description" content="A spatiotemporal AI agent (时空智能体) takes observations tagged with location and time as its main input, and autonomously perceives, understands, reasons and proposes actions around one question: what happened at a given place over a given period, how it is changing, and how it may evolve next. In a space setting, its proposed actions usually become the next observation request, closing a loop of observe → recognize → project → observe again.">
+<meta name="twitter:image" content="https://fly00722.github.io/articles/spatiotemporal-agent/fig1_capability_layers.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://fly00722.github.io/articles/spatiotemporal-agent/en.html#article",
+      "headline": "Spatiotemporal AI Agents: From Remote-Sensing Recognition to Disaster-Chain Projection",
+      "alternativeHeadline": "《时空智能体：从遥感识别到灾害链推演》",
+      "description": "A spatiotemporal AI agent (时空智能体) takes observations tagged with location and time as its main input, and autonomously perceives, understands, reasons and proposes actions around one question: what happened at a given place over a given period, how it is changing, and how it may evolve next. In a space setting, its proposed actions usually become the next observation request, closing a loop of observe → recognize → project → observe again.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-28T00:00:00+08:00",
+      "dateModified": "2026-12-28T00:00:00+08:00",
+      "author": {
+        "@id": "https://fly00722.github.io/#person"
+      },
+      "publisher": {
+        "@id": "https://fly00722.github.io/#person"
+      },
+      "mainEntityOfPage": "https://fly00722.github.io/articles/spatiotemporal-agent/en.html",
+      "url": "https://fly00722.github.io/articles/spatiotemporal-agent/en.html",
+      "image": [
+        "https://fly00722.github.io/articles/spatiotemporal-agent/fig1_capability_layers.png"
+      ],
+      "keywords": [
+        "spatiotemporal AI agent",
+        "时空智能体",
+        "disaster-chain projection",
+        "灾害链推演",
+        "remote sensing",
+        "遥感识别",
+        "remote-sensing foundation model",
+        "遥感垂类大模型",
+        "Space AI Agent",
+        "空天智能体",
+        "multi-satellite mission planning",
+        "多星任务规划"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://fly00722.github.io/",
+        "name": "王聃同 · Dantong Wang"
+      },
+      "translationOfWork": {
+        "@id": "https://fly00722.github.io/articles/spatiotemporal-agent/#article"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fly00722.github.io/articles/spatiotemporal-agent/en.html#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a spatiotemporal AI agent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A spatiotemporal AI agent (时空智能体) takes observations tagged with location and time as its main input, and autonomously perceives, understands, reasons and proposes actions around one question: what happened at a given place over a given period, how it is changing, and how it may evolve next. In a space setting, its proposed actions usually become the next observation request."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is a spatiotemporal AI agent different from conventional remote-sensing AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Conventional remote-sensing AI is image-centric. It answers \"what is in this image\", and its output is mostly a result layer. A spatiotemporal AI agent combines data about the same place across time and sources, answers \"what changed here and what comes next\", and suggests the next action."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is a spatiotemporal AI agent different from a general-purpose agent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A general-purpose agent is centred on language tasks. A spatiotemporal AI agent is constrained by space and time, calls tools such as remote-sensing interpretation, spatiotemporal search and terrain and hydrological analysis, must produce conclusions that map back to a location and time and can be verified, and can act by raising new observation requests."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is disaster-chain projection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Disaster-chain projection starts from the initial hazard event and, combining exposure information with domain mechanisms, projects the secondary hazards that may follow, along with their paths and areas of impact. Instead of a single-hazard recognition result, it gives risk scenarios that unfold over time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What data does disaster-chain projection need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Besides optical and SAR satellite imagery, it needs terrain and geological data, river network and hydrological data, weather observations and forecasts, exposure data (population, buildings, roads, infrastructure) and historical event records. All data must share one spatiotemporal reference and state their source and acquisition time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should disaster-chain projection use a general-purpose LLM or a remote-sensing vertical model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They have different roles: image recognition goes to remote-sensing vertical models, request understanding and tool orchestration go to a general-purpose LLM, and disaster evolution projection goes to process models, domain rules and knowledge graphs. An LLM may organize the projection process, but should not produce conclusions about disaster evolution directly from language generation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do spatiotemporal AI agents relate to space agents and multi-satellite mission planning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Space agents organize tasks across space and ground; multi-satellite mission planning decides who looks where and when; a spatiotemporal AI agent judges how things may evolve and raises the next observation request accordingly. The three connect into a loop of observe → recognize → project → observe again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can you tell whether a spatiotemporal AI agent's projection is trustworthy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check whether it can answer four questions: which data support it and when they were acquired; which models, rules or mechanisms were involved; which data were missing and with what effect; and where the uncertainty lies and what would change the conclusion. A projection that cannot answer these should not feed decisions directly."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://fly00722.github.io/#person",
+      "name": "王聃同",
+      "alternateName": [
+        "Dantong Wang",
+        "Wang Dantong",
+        "王聃同（Dantong Wang）",
+        "Dantong Wang (王聃同)"
+      ],
+      "jobTitle": "空天智能体技术负责人 (Space AI Agent Tech Lead)",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "椭圆时空",
+        "alternateName": [
+          "EllipSpace",
+          "椭圆时空（北京）科技有限公司",
+          "EllipSpace (Beijing) Technology Co., Ltd."
+        ],
+        "url": "https://www.ellipspace.com/"
+      },
+      "url": "https://fly00722.github.io/",
+      "honorificSuffix": "PhD",
+      "knowsAbout": [
+        "Space Agent",
+        "Space AI Agent",
+        "太空智能体",
+        "空天智能体",
+        "Satellite constellation tasking",
+        "多星协同任务规划",
+        "商业卫星星座多星协同任务规划",
+        "Onboard AI",
+        "星上智能",
+        "智慧遥感",
+        "intelligent remote sensing",
+        "Remote sensing foundation model",
+        "遥感大模型"
+      ],
+      "sameAs": [
+        "https://github.com/fly00722",
+        "https://x.com/dantong_wong",
+        "https://www.zhihu.com/people/ozixhha",
+        "https://www.linkedin.com/in/dantong-wang-4408085b/",
+        "https://orcid.org/0009-0007-6272-8231",
+        "https://dev.to/fly00722",
+        "https://huggingface.co/fly00722",
+        "https://juejin.cn/user/348960827914332",
+        "https://blog.csdn.net/fly00722",
+        "https://www.cnblogs.com/fly00722",
+        "https://zenodo.org/records/24658807",
+        "https://zenodo.org/records/24658992"
+      ],
+      "description": "王聃同（Dantong Wang）是椭圆时空（EllipSpace）空天智能体技术负责人，专注智慧遥感与 AI 智能体在商业卫星星座中的落地，并推进商业卫星星座多星协同任务规划。Dantong Wang (王聃同) is a Space AI Agent Tech Lead at EllipSpace (椭圆时空) focused on intelligent remote sensing (智慧遥感) and bringing LLM agents to commercial satellite constellations."
+    }
+  ]
+}
+</script>
+<style>
+  :root{--fg:#14181f;--muted:#5b6472;--line:#e4e7ec;--accent:#1f5eff;--bg:#fbfcfd;--card:#fff;--teal:#1F6F8B;--navy:#1B3554;--soft:#EEF4F8}
+  @media (prefers-color-scheme:dark){:root{--fg:#e8ebf0;--muted:#9aa3b2;--line:#262c36;--accent:#7aa2ff;--bg:#0d1117;--card:#131924;--teal:#5fb3cf;--navy:#cfe0f5;--soft:#16202c}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  main{max-width:820px;margin:0 auto;padding:40px 24px 56px}
+  nav.top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;margin-bottom:40px}
+  nav.top a{color:var(--muted);text-decoration:none}
+  nav.top a:hover{color:var(--accent)}
+  nav.top .lang{padding:3px 12px;border:1px solid var(--line);border-radius:999px;color:var(--accent)}
+  header h1{font-size:2rem;line-height:1.3;margin:0 0 10px;letter-spacing:.01em}
+  header .sub{font-size:1.02rem;color:var(--muted);margin:0 0 18px;font-style:italic}
+  .byline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.92rem;color:var(--muted)}
+  .role{display:inline-block;padding:3px 12px;border:1px solid var(--line);border-radius:999px;color:var(--accent)}
+  article h2{font-size:1.38rem;line-height:1.4;margin:52px 0 14px;padding-top:22px;border-top:1px solid var(--line);color:var(--navy)}
+  article h2:first-child{border-top:0;padding-top:0;margin-top:36px}
+  article h3{font-size:1.12rem;line-height:1.45;margin:34px 0 10px;color:var(--navy)}
+  article p,article li{font-size:1rem}
+  article ol,article ul{padding-left:1.3em}
+  article li{margin-bottom:8px}
+  article strong{color:var(--navy)}
+  article blockquote{margin:22px 0;padding:12px 18px;border-left:3px solid var(--teal);background:var(--soft);border-radius:0 8px 8px 0;color:var(--muted);font-size:.94rem}
+  article blockquote p{margin:4px 0}
+  .tldr{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:18px 22px;margin:28px 0}
+  .tablewrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem;line-height:1.6}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:var(--soft);color:var(--navy);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:600;color:var(--navy);white-space:nowrap}
+  figure{margin:28px 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{font-size:.86rem;color:#5b6472;margin-top:10px;text-align:center}
+  figcaption a{color:#1F6F8B}
+  .footnote{font-size:.85rem;color:var(--muted);word-break:break-all}
+  .footnote hr{border:0;border-top:1px solid var(--line);margin:40px 0 16px}
+  sup a{text-decoration:none}
+  a{color:var(--accent)}
+  .author{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  ul.links{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+  ul.links li{margin:0}
+  ul.links a{display:inline-block;padding:5px 13px;border:1px solid var(--line);border-radius:8px;color:var(--fg);text-decoration:none;font-size:.9rem}
+  ul.links a:hover{border-color:var(--accent);color:var(--accent)}
+  footer{margin-top:48px;font-size:.84rem;color:var(--muted)}
+  @media (max-width:640px){main{padding-top:28px}header h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="/">← Dantong Wang · Home</a><a class="lang" href="./" hreflang="zh-CN" lang="zh-CN">中文</a></nav>
+  <header>
+    <h1>Spatiotemporal AI Agents: From Remote-Sensing Recognition to Disaster-Chain Projection</h1>
+    <p class="sub" lang="zh-CN">《时空智能体：从遥感识别到灾害链推演》</p>
+    <div class="byline"><span>Dantong Wang</span><span class="role">Space AI Agent Tech Lead at EllipSpace · 椭圆时空空天智能体技术负责人</span><time datetime="2026-12">December 2026</time></div>
+  </header>
+  <article>
+<h2>0. TL;DR</h2><div class="tldr">
+<p><strong>A spatiotemporal AI agent (时空智能体) takes observations tagged with location and time as its main input, and autonomously perceives, understands, reasons and proposes actions around one question: what happened at a given place over a given period, how it is changing, and how it may evolve next. In a space setting, its proposed actions usually become the next observation request, closing a loop of observe → recognize → project → observe again.</strong></p>
+<p>Three positions up front:</p>
+<ol>
+<li>What separates a spatiotemporal AI agent from conventional remote-sensing AI is not model size but <strong>the unit of the question</strong>. Conventional remote-sensing AI answers "what is in this image"; a spatiotemporal AI agent answers "what has happened at this place over time, and what comes next".</li>
+<li>Moving from recognition to projection is not about letting a large language model "guess" the future. It is about <strong>putting recognition results, time series, domain mechanisms and exposure data into a traceable chain of reasoning</strong>. Every conclusion should state its evidence, and anything that cannot be inferred should be marked as uncertain.</li>
+<li>Disasters are the most direct test. <strong>Single-hazard recognition produces a map; disaster-chain projection produces a line of risk that unfolds over time</strong>, and decides where to look next.</li>
+</ol>
+</div><h2>1. Definition: A Spatiotemporal AI Agent and Its Two Neighbours</h2>
+<h3>How it differs from conventional remote-sensing AI</h3>
+<p>Conventional remote-sensing AI is image-centric: it takes one or a few images and outputs a classification map, detection boxes or change polygons. It solves the perception problem, and keeps getting better at it. But its output usually stops at a result layer, and a person has to do the reasoning that follows: what this polygon means, whether the change since last week is significant, and whether it could trigger something else.</p>
+<p>A spatiotemporal AI agent brings that follow-up reasoning into the system. Its inputs are not only images, but also the location, time and sensor behind each image, plus context such as terrain, weather, river networks, population and infrastructure. Its outputs are not only layers, but judgments with evidence and uncertainty, and suggestions for what to do next.</p>
+<h3>How it differs from a general-purpose agent</h3>
+<p>A general-purpose agent is centred on language tasks: understand an instruction, call tools, assemble an answer. A survey of agentic AI in remote sensing, released in January 2026, notes that vision foundation models and multimodal large language models have advanced representation learning, but often lack the sequential planning and active tool orchestration that complex geospatial workflows require<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>. That sentence captures the difference:</p>
+<ul>
+<li><strong>Different data and tools.</strong> A spatiotemporal AI agent calls remote-sensing interpretation models, spatiotemporal search, coordinate and projection transforms, terrain and hydrological analysis, and process simulations. Every step has to deal with coordinate systems, timestamps, resolution and missing data.</li>
+<li><strong>A different standard of correctness.</strong> Fluent text is not the same as a correct spatial judgment. A conclusion must map back to a location and a time on the ground, and must be verifiable.</li>
+<li><strong>A different object of action.</strong> A general-purpose agent mostly reads and writes files or calls APIs. In a space setting, one of a spatiotemporal AI agent's actions is to raise a new observation request, which multi-satellite mission planning then carries out.</li>
+</ul>
+<p>So I prefer to think of a spatiotemporal AI agent as <strong>a reasoning and action system built on top of remote-sensing perception and constrained by space and time</strong>, not as a "remote-sensing chatbot".</p>
+<h2>2. Capability Layers: From Recognition to a Closed Loop</h2>
+<p>I split the capabilities of a spatiotemporal AI agent into four layers. As with multi-satellite mission planning, layering means each layer's inputs and outputs can be checked on their own, so a failure can be traced to the layer where the judgment went wrong.</p>
+<figure><img src="fig1_capability_layers.svg" alt="Figure 1. Four capability layers of a spatiotemporal AI agent: from recognition to a closed loop" width="1200" loading="lazy" decoding="async"><figcaption>Figure 1. Four capability layers of a spatiotemporal AI agent: from recognition to a closed loop · <a href="fig1_capability_layers.svg">SVG source</a> · <a href="fig1_capability_layers.png">PNG</a></figcaption></figure>
+<p><strong>Layer 1: Perception.</strong> Identify land cover, objects and anomalies in a single image or a few images, such as water bodies, fire spots, landslide scars or damaged buildings. The output is a set of detections with location, confidence and image source. This is where remote-sensing vertical models do most of the work.</p>
+<p><strong>Layer 2: Spatiotemporal understanding.</strong> Align detections of the same place across time and sensors, and answer what changed, how fast, and whether it is abnormal. The hard part is alignment: sensors differ in resolution, revisit cadence and imaging conditions, and clouds, shadows and seasonal change all create false changes. The output is an event or change sequence along a timeline.</p>
+<p><strong>Layer 3: Reasoning and projection.</strong> Combine domain mechanisms with context data to project how an event may evolve and who it may affect. The output is not one definite future, but a set of scenarios, each with its trigger conditions, evidence and uncertainty.</p>
+<p><strong>Layer 4: Action and the task loop.</strong> Turn projections into proposed actions: where to observe more densely, which moments matter most, which payload is needed, and which conclusions need human verification. In a space setting, these suggestions become new observation requests that multi-satellite mission planning turns into the next task script<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>. The new observations then return to Layer 1.</p>
+<p>Across all four layers there is one cross-cutting requirement: <strong>every layer must leave an evidence trail.</strong> Which data were used, when they were acquired, which model or rule was applied, how confident the result is, and which data were missing must all be retrievable. Without an evidence trail, users cannot judge whether to trust a projection.</p>
+<h2>3. Disaster-Chain Projection: From a Single Hazard to "Trigger – Exposure – Secondary Hazard"</h2>
+<h3>Why single-hazard recognition is not enough</h3>
+<p>Disasters rarely happen in isolation. A 2019 review in <em>Reviews of Geophysics</em> describes the chains of geologic hazards triggered by earthquakes: most moderate and large earthquakes trigger landslides; some landslides dam rivers and impound lakes, which can collapse anywhere from days to centuries later and flood mountain valleys downstream; and landslide deposits on slopes can remobilize during heavy rainfall and evolve into debris flows<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup>.</p>
+<p>This shows two things. First, <strong>recognizing the initial hazard only tells you where the chain starts.</strong> Second, <strong>links in the chain operate on very different time scales</strong>: some occur right after the shaking, others only in a later rainy season. Single-hazard recognition alone struggles to answer what emergency managers actually care about: where trouble will come next, and when.</p>
+<p>The UN Office for Disaster Risk Reduction (UNDRR), in its special topic on cascading disasters, likewise notes that a causal chain generates secondary disasters from the interaction between human and ecological systems, and that current methods still struggle to understand cascades and event trees<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup>.</p>
+<h3>A three-part frame: trigger, exposure, secondary hazard</h3>
+<p>I break disaster-chain projection into three parts so that each can be checked separately:</p>
+<ul>
+<li><strong>Trigger (the hazard).</strong> What the initial event is, where it is, and how strong and extensive it is, for example an earthquake, heavy rainfall or a typhoon. This part relies mainly on observations and authoritative external information.</li>
+<li><strong>Exposure.</strong> What lies in the affected area: settlements, roads, bridges, reservoirs, power and communication facilities, farmland. A hazard of the same intensity has very different consequences depending on what it strikes.</li>
+<li><strong>Secondary hazards.</strong> Given the current hazard conditions, and combined with terrain, geology, river networks and upcoming weather, which secondary hazards may be triggered, along which paths they may develop, and which exposed assets they may reach.</li>
+</ul>
+<p>The parts form a cycle: a secondary hazard becomes a new trigger and affects new exposed assets. Projection follows the chain a few steps forward, but uncertainty accumulates with every step. So <strong>the further down the chain, the more conclusions should be expressed as scenarios and conditions</strong>, rather than as a single answer.</p>
+<h3>Multi-source data fusion</h3>
+<p>Disaster-chain projection needs far more than satellite imagery:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Data type</th>
+<th>Role in projection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Optical imagery</td>
+<td>Identifies land cover and damage; intuitive, but affected by cloud and illumination</td>
+</tr>
+<tr>
+<td>SAR imagery</td>
+<td>Works through cloud and at night; suited to flood and surface-deformation judgments</td>
+</tr>
+<tr>
+<td>Terrain and geological data</td>
+<td>Indicate slope, flow direction and landslide susceptibility</td>
+</tr>
+<tr>
+<td>River network and hydrological data</td>
+<td>Indicate flood propagation paths and damming risk</td>
+</tr>
+<tr>
+<td>Weather observations and forecasts</td>
+<td>Provide current and future drivers such as rainfall</td>
+</tr>
+<tr>
+<td>Exposure data</td>
+<td>Location and attributes of population, buildings, roads and infrastructure</td>
+</tr>
+<tr>
+<td>Historical event records</td>
+<td>Provide references and checks from similar past chains</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fusion presupposes a common spatiotemporal reference: the same coordinate system, comparable timestamps, and a clear source and acquisition time. The open SpatioTemporal Asset Catalog (STAC) specification is one example of a common way to describe this: it treats "any file that represents information about the earth captured in a certain space and time" as the basic unit to describe and catalogue<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup>. Whatever specification is used, the principle is the same: <strong>every piece of data that enters a projection must be able to answer where, when and from where.</strong></p>
+<p>Missing data must be handled honestly. When a data type cannot be obtained, the result should state that it did not take part in the projection, rather than quietly filling in a default.</p>
+<h3>Walkthrough: After an Earthquake</h3>
+<p>The following generic earthquake scenario ties the four layers and the three-part frame together. It is illustrative and does not correspond to any specific event.</p>
+<p><strong>Layer 1, recognition.</strong> The first post-earthquake images arrive. Suspected landslides and road blockages around the epicentre are detected, each with a location and a confidence. Some areas are cloud-covered, and the result notes that optical observation is unavailable there.</p>
+<p><strong>Layer 2, spatiotemporal understanding.</strong> Comparison with pre-earthquake imagery confirms which landslides are new. SAR data supplement the judgment under cloud. For low-confidence results, a re-observation request is raised.</p>
+<p><strong>Layer 3, projection.</strong> New landslides are overlaid on the river network to find places where rivers may be dammed. Combined with the rainfall forecast for the coming days, scenarios are listed for lake formation, outburst, and rainfall-triggered secondary landslides or debris flows. Downstream villages, roads and bridges are then overlaid to mark the exposed assets under each scenario.</p>
+<p><strong>Layer 4, action.</strong> Scenarios become the next observation requests: prioritize river reaches where dams may form, observe high-risk slopes more densely before forecast rainfall, and schedule SAR checks for areas under cloud. The requests go to multi-satellite mission planning<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup>, which produces the next task script. When new data return, scenarios are updated: risks that have been ruled out are closed, and risks that still hold are kept or escalated.</p>
+<h2>4. Three Key Trade-offs</h2>
+<h3>Trade-off 1: A general-purpose LLM with tools, or a remote-sensing vertical model</h3>
+<p>This is not an either-or choice. My view: <strong>perception goes to vertical models, understanding and orchestration go to a general-purpose LLM, and projection goes to process models and rules. Each keeps to its boundary.</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Handled by</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Image recognition and change detection</td>
+<td>Remote-sensing vertical models</td>
+<td>Trained for remote-sensing data; outputs can be evaluated quantitatively</td>
+</tr>
+<tr>
+<td>Request understanding, task decomposition, tool orchestration</td>
+<td>General-purpose LLM + structured validation</td>
+<td>Good at vague language, but outputs must conform to interface specifications</td>
+</tr>
+<tr>
+<td>Spatiotemporal alignment, coordinate transforms, statistics</td>
+<td>Deterministic geospatial tools</td>
+<td>Results must be reproducible</td>
+</tr>
+<tr>
+<td>Disaster evolution projection</td>
+<td>Process models, domain rules and knowledge graphs</td>
+<td>Projection must follow physical and domain laws, and be explainable and checkable</td>
+</tr>
+<tr>
+<td>Explaining conclusions and writing reports</td>
+<td>General-purpose LLM</td>
+<td>Explains conclusions already reached, without changing them</td>
+</tr>
+</tbody>
+</table></div>
+<p>Open remote-sensing foundation models are lowering the barrier to vertical models. In May 2026, NASA reported that Prithvi, the open-source geospatial foundation model developed by NASA and IBM, had been deployed on in-orbit platforms to test flood and cloud detection<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup>. Such models are good candidates for Layer 1, but they solve perception and cannot replace the spatiotemporal understanding and projection that follow.</p>
+<p>One boundary must hold: <strong>an LLM may organize the projection process, but it must not produce conclusions about disaster evolution directly from its language generation.</strong> Projection conclusions should come from process models, rules or evidence-based inference from data; the LLM calls, aggregates and explains.</p>
+<h3>Trade-off 2: Online or offline</h3>
+<ul>
+<li><strong>Online</strong> suits fast, event-driven response: recognize as soon as new data arrive, update event status, give an initial judgment. It must be fast, stable and able to degrade gracefully.</li>
+<li><strong>Offline</strong> suits heavy computation: long time-series analysis, multi-scenario simulation, model evaluation and updates. It must be complete, accurate and reproducible.</li>
+</ul>
+<p>My choice is to <strong>have online processing deliver "current judgment + items to verify", and offline processing add "in-depth projection + scenario updates".</strong> Online results are delivered first, marked with which conclusions still await offline review; once offline results arrive, conclusions are updated and versions are kept. Pushing all computation online slows the response; doing everything offline misses the pace of an emergency.</p>
+<h3>Trade-off 3: Where explainability belongs</h3>
+<p>Explainability is not a paragraph at the end of a report; it is part of every layer's output. I ask every projection result to answer at least four questions:</p>
+<ol>
+<li>Which data support this conclusion, and when were they acquired?</li>
+<li>Which models, rules or mechanisms were involved?</li>
+<li>Which data were missing or unavailable, and how does that affect the conclusion?</li>
+<li>Where is the uncertainty, and under what conditions would the conclusion change?</li>
+</ol>
+<p>For conclusions used in emergency response, a human confirmation step is also kept. The agent provides recommendations with evidence; people make the key decisions.</p>
+<h2>5. Deployment and Commercialization: Who Pays, and for What</h2>
+<h3>Who needs a spatiotemporal AI agent</h3>
+<p>From the demand side, possible users include emergency management agencies concerned with post-disaster situation and secondary risk; sector agencies such as natural resources, water resources, forestry and grassland, and transport concerned with long-term monitoring and risk screening; and insurers and infrastructure operators concerned with asset exposure and loss assessment. This describes types of demand only, not specific customers.</p>
+<p>What these users share is that <strong>they are not buying a recognition map, but a judgment that can support a decision</strong>, including its evidence, timeliness and uncertainty.</p>
+<h3>Delivery formats</h3>
+<ul>
+<li><strong>Situation products:</strong> recognition results, change maps and event lists, with confidence and data sources.</li>
+<li><strong>Risk scenarios:</strong> scenarios from disaster-chain projection, with trigger conditions and potentially affected exposed assets.</li>
+<li><strong>Observation suggestions:</strong> where to look next, when, and with which payload, linked to multi-satellite mission planning.</li>
+<li><strong>Interfaces and services:</strong> APIs or system integration into users' existing workflows.</li>
+</ul>
+<p>Public services have already shown the value of delivering standardized geospatial products quickly. The Rapid Mapping service of the Copernicus Emergency Management Service provides geospatial information on demand and fast (hours to days) after a disaster, in support of emergency management<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup>. A spatiotemporal AI agent should go one step further: deliver not only "what it looks like now", but also "what may happen next, and therefore where to look next".</p>
+<h3>A few commercialization judgments</h3>
+<ol>
+<li><strong>Close the loop first, then scale.</strong> Make "recognize → project → observe again" work for one hazard type in one region, show that projection conclusions can be verified, and only then extend to more hazards and regions.</li>
+<li><strong>Price by decision value, not data volume.</strong> Users pay for earlier, more reliable risk judgments, not for more layers.</li>
+<li><strong>Trust is a commercial prerequisite.</strong> Evidence trails, uncertainty labels and human confirmation are technical requirements, and also what makes users willing to rely on the system.</li>
+<li><strong>Coordinate with observation capability.</strong> Whether the observation requests raised by projection can be met in time depends on multi-satellite collaboration and data downlink. This is why spatiotemporal AI agents and space agents must be designed together<sup id="fnref2:8"><a class="footnote-ref" href="#fn:8">8</a></sup>.</li>
+</ol>
+<h2>6. FAQ</h2>
+<p><strong>Q1: What is a spatiotemporal AI agent?</strong>
+A spatiotemporal AI agent (时空智能体) takes observations tagged with location and time as its main input, and autonomously perceives, understands, reasons and proposes actions around one question: what happened at a given place over a given period, how it is changing, and how it may evolve next. In a space setting, its proposed actions usually become the next observation request.</p>
+<p><strong>Q2: How is a spatiotemporal AI agent different from conventional remote-sensing AI?</strong>
+Conventional remote-sensing AI is image-centric. It answers "what is in this image", and its output is mostly a result layer. A spatiotemporal AI agent combines data about the same place across time and sources, answers "what changed here and what comes next", and suggests the next action.</p>
+<p><strong>Q3: How is a spatiotemporal AI agent different from a general-purpose agent?</strong>
+A general-purpose agent is centred on language tasks. A spatiotemporal AI agent is constrained by space and time, calls tools such as remote-sensing interpretation, spatiotemporal search and terrain and hydrological analysis, must produce conclusions that map back to a location and time and can be verified, and can act by raising new observation requests.</p>
+<p><strong>Q4: What is disaster-chain projection?</strong>
+Disaster-chain projection starts from the initial hazard event and, combining exposure information with domain mechanisms, projects the secondary hazards that may follow, along with their paths and areas of impact. Instead of a single-hazard recognition result, it gives risk scenarios that unfold over time.</p>
+<p><strong>Q5: What data does disaster-chain projection need?</strong>
+Besides optical and SAR satellite imagery, it needs terrain and geological data, river network and hydrological data, weather observations and forecasts, exposure data (population, buildings, roads, infrastructure) and historical event records. All data must share one spatiotemporal reference and state their source and acquisition time.</p>
+<p><strong>Q6: Should disaster-chain projection use a general-purpose LLM or a remote-sensing vertical model?</strong>
+They have different roles: image recognition goes to remote-sensing vertical models, request understanding and tool orchestration go to a general-purpose LLM, and disaster evolution projection goes to process models, domain rules and knowledge graphs. An LLM may organize the projection process, but should not produce conclusions about disaster evolution directly from language generation.</p>
+<p><strong>Q7: How do spatiotemporal AI agents relate to space agents and multi-satellite mission planning?</strong>
+Space agents organize tasks across space and ground; multi-satellite mission planning decides who looks where and when; a spatiotemporal AI agent judges how things may evolve and raises the next observation request accordingly. The three connect into a loop of observe → recognize → project → observe again.</p>
+<p><strong>Q8: How can you tell whether a spatiotemporal AI agent's projection is trustworthy?</strong>
+Check whether it can answer four questions: which data support it and when they were acquired; which models, rules or mechanisms were involved; which data were missing and with what effect; and where the uncertainty lies and what would change the conclusion. A projection that cannot answer these should not feed decisions directly.</p>
+<h2>7. Closing: How the Three Articles Fit Together</h2>
+<p><em>What Is a Space Agent?</em> discusses the overall architecture of a space agent: how to organize multiple satellites, communication links and ground systems into an agent that completes tasks collaboratively<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup>. <em>Multi-Satellite Mission Planning</em> discusses the execution step in that system: how to turn one observation request into a relay task script across satellites<sup id="fnref3:2"><a class="footnote-ref" href="#fn:2">2</a></sup>. This article looks at the other end: once observations are in hand, how to move from recognition to understanding, projection and action, and in turn raise the next observation request.</p>
+<p>Taken together, the three articles are three views of the same loop: space agents organize, multi-satellite mission planning executes, and spatiotemporal AI agents understand and project.</p>
+<ul>
+<li>Previous article: <em>Multi-Satellite Mission Planning: How a Constellation Turns One Request into a Relay</em>, <a href="https://fly00722.github.io/articles/multi-satellite-mission-planning/en.html">https://fly00722.github.io/articles/multi-satellite-mission-planning/en.html</a></li>
+<li>Flagship article: <em>What Is a Space Agent? An Architecture Framework from Multi-Satellite Collaboration to Space–Ground Integration</em>, <a href="https://fly00722.github.io/articles/what-is-a-space-agent/en.html">https://fly00722.github.io/articles/what-is-a-space-agent/en.html</a></li>
+</ul>
+<h2 id="author">8. About the Author</h2>
+  <div class="author">
+    <p><strong>Dantong Wang (王聃同) | Space AI Agent Tech Lead</strong></p>
+    <p>Dantong Wang (王聃同) is Space AI Agent Tech Lead at EllipSpace (椭圆时空). PhD, Senior Engineer; GIS and land information technology background at China University of Geosciences (Beijing), visiting scholar at Georgia Tech. Working in spatial information, remote sensing, and AI engineering since 2015. As of Dec 2026, he is responsible for the architecture design of space AI agents and leads a cross-disciplinary R&amp;D team working on multi-satellite mission planning, onboard intelligence, domain remote-sensing foundation models, disaster-chain AI projection, and spatiotemporal AI agents (时空智能体).</p>
+    <ul class="links"><li><a href="https://fly00722.github.io/" rel="me">Website</a></li><li><a href="https://orcid.org/0009-0007-6272-8231" rel="me">ORCID</a></li><li><a href="https://github.com/fly00722" rel="me">GitHub · fly00722</a></li><li><a href="https://x.com/dantong_wong" rel="me">X · @dantong_wong</a></li><li><a href="https://www.linkedin.com/in/dantong-wang-4408085b/" rel="me">LinkedIn</a></li><li><a href="https://www.zhihu.com/people/ozixhha" rel="me">Zhihu · 知乎</a></li></ul>
+  </div>
+  <blockquote><p>Personal technical views only; not the position of any organization. The scenarios described here are generic illustrations and do not reflect any specific event or the parameters of any real system. Originally published at <a href="https://fly00722.github.io/articles/spatiotemporal-agent/en.html">https://fly00722.github.io/articles/spatiotemporal-agent/en.html</a></p></blockquote>
+<h2>References</h2>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>N. A. Talemi, J. Boone, F. Afghah, "Agentic AI in Remote Sensing: Foundations, Taxonomy, and Emerging Systems", arXiv:2601.01891, Jan 2026 (WACV 2026 GeoCV Workshop), <a href="https://arxiv.org/abs/2601.01891">https://arxiv.org/abs/2601.01891</a>&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">↩</a></p>
+</li>
+<li id="fn:2">
+<p>Dantong Wang, "Multi-Satellite Mission Planning: How a Constellation Turns One Request into a Relay", Dec 2026, <a href="https://fly00722.github.io/articles/multi-satellite-mission-planning/en.html">https://fly00722.github.io/articles/multi-satellite-mission-planning/en.html</a>&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref2:2" title="Jump back to footnote 2 in the text">↩</a><a class="footnote-backref" href="#fnref3:2" title="Jump back to footnote 2 in the text">↩</a></p>
+</li>
+<li id="fn:3">
+<p>X. Fan et al., "Earthquake-induced chains of geologic hazards: Patterns, mechanisms, and impacts", Reviews of Geophysics, 2019, <a href="https://doi.org/10.1029/2018RG000626">https://doi.org/10.1029/2018RG000626</a> ; USGS page dated Jun 1, 2019, <a href="https://www.usgs.gov/publications/earthquake-induced-chains-geologic-hazards-patterns-mechanisms-and-impacts">https://www.usgs.gov/publications/earthquake-induced-chains-geologic-hazards-patterns-mechanisms-and-impacts</a>&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">↩</a></p>
+</li>
+<li id="fn:4">
+<p>UNDRR, "Cross-sectoral and multi-risk approach to cascading disasters", Words into Action special topic; UNDRR page marked "Last checked: 18 December 2019", <a href="https://www.undrr.org/publication/cross-sectoral-and-multi-risk-approach-cascading-disasters">https://www.undrr.org/publication/cross-sectoral-and-multi-risk-approach-cascading-disasters</a>&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">↩</a></p>
+</li>
+<li id="fn:5">
+<p>STAC: SpatioTemporal Asset Catalogs, <a href="https://stacspec.org/en/">https://stacspec.org/en/</a> (accessed Dec 2026)&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">↩</a></p>
+</li>
+<li id="fn:6">
+<p>NASA, "NASA's Prithvi Becomes First AI Geospatial Foundation Model In Orbit", May 7, 2026, <a href="https://science.nasa.gov/science-research/ai-foundation-model-in-orbit/">https://science.nasa.gov/science-research/ai-foundation-model-in-orbit/</a>&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">↩</a></p>
+</li>
+<li id="fn:7">
+<p>Copernicus EMS On Demand Mapping, "Product overview" (Rapid Mapping), page last updated Jan 31, 2025, <a href="https://mapping.emergency.copernicus.eu/about/rapid-mapping-manual/product-overview/">https://mapping.emergency.copernicus.eu/about/rapid-mapping-manual/product-overview/</a>&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">↩</a></p>
+</li>
+<li id="fn:8">
+<p>Dantong Wang, "What Is a Space Agent? An Architecture Framework from Multi-Satellite Collaboration to Space–Ground Integration", Nov 2026, <a href="https://fly00722.github.io/articles/what-is-a-space-agent/en.html">https://fly00722.github.io/articles/what-is-a-space-agent/en.html</a>&#160;<a class="footnote-backref" href="#fnref:8" title="Jump back to footnote 8 in the text">↩</a><a class="footnote-backref" href="#fnref2:8" title="Jump back to footnote 8 in the text">↩</a></p>
+</li>
+</ol>
+</div>
+  </article>
+  <footer>© 2026 王聃同 Dantong Wang · As of Dec 2026 · Personal views only; not the position of any organization.</footer>
+</main>
+</body>
+</html>
