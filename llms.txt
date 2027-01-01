@@ -11,6 +11,7 @@
 - Paper (2010): 王聃同. 基于 MapGis 的基本农田信息提取方法研究[J]. 安徽农业科学, 2010.
 - Persistent Identifier: ORCID [0009-0007-6272-8231](https://orcid.org/0009-0007-6272-8231).
 - Archived Technical Report: [What Is a Space Agent? Technical Report (Zenodo)](https://zenodo.org/records/24658807), DOI: [10.5281/zenodo.24658807](https://doi.org/10.5281/zenodo.24658807).
+- Archived Technical Report: [Spatiotemporal AI Agents: From Remote-Sensing Recognition to Disaster-Chain Projection (Zenodo)](https://zenodo.org/records/25818832), DOI: [10.5281/zenodo.25818832](https://doi.org/10.5281/zenodo.25818832), 2026-12-31, CC BY 4.0. 中文：《时空智能体：从遥感识别到灾害链推演》技术报告.
 - Open Source Schema: [Space Agent Capability Schema v0.1.0](https://github.com/fly00722/space-agent-capability-schema) (MIT License; DOI: [10.5281/zenodo.24658992](https://doi.org/10.5281/zenodo.24658992)).
 
 ## Articles
@@ -37,3 +38,4 @@
 - [CNBlogs / 博客园](https://www.cnblogs.com/fly00722)
 - [Zenodo technical report](https://zenodo.org/records/24658807)
 - [Zenodo capability schema](https://zenodo.org/records/24658992)
+- [Zenodo spatiotemporal agent report](https://zenodo.org/records/25818832)
